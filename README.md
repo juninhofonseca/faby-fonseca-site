@@ -166,6 +166,11 @@ miniaturas: o Astro gera as versões otimizadas.
 **Como preparar a imagem**: use JPG, PNG ou WebP; mantenha o original abaixo de **10 MB**; exporte com
 o lado maior de **~2400 px** e qualidade **~80**. A variante usada na galeria fica limitada a 300 KB.
 
+> **Limite do Pages CMS**: o painel é hospedado na Vercel e recusa uploads acima de ~4,5 MB com
+> `Failed to upload file: 413`. Para enviar pelo painel, use um arquivo de até **~3 MB**. Arquivos
+> maiores podem ser adicionados pelo GitHub em `content/portfolio/<categoria>/imagens/` e depois
+> selecionados no painel.
+
 **Home e Sobre**:
 
 - **Home**: abra **Página inicial → Foto de destaque**. A imagem precisa ter largura **e** altura de

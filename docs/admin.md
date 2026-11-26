@@ -39,6 +39,19 @@ criar uma pasta nova nem escolher a categoria da foto: ao abrir a pasta certa, a
 - Mantenha o arquivo abaixo de **10 MB**.
 - O site gera automaticamente as versões otimizadas; você não precisa redimensionar para a web.
 
+> **Limite do painel**: o Pages CMS é hospedado na Vercel e recusa uploads acima de
+> aproximadamente **4,5 MB** com a mensagem `Failed to upload file: 413`. Para enviar pelo painel,
+> exporte com até **~3 MB** (o limite inclui a codificação da requisição). Arquivos maiores podem ser
+> adicionados diretamente pelo GitHub em `content/portfolio/<slug>/imagens/` e depois selecionados no
+> painel.
+
+### Erros de upload
+
+| Mensagem | O que fazer |
+|---|---|
+| `Failed to upload file: 413` | O arquivo é grande demais para o Pages CMS/Vercel. Reduza para ~3 MB (lado maior de 2400 px, qualidade ~80) ou envie o original pelo GitHub e selecione-o no painel. |
+| `Failed to upload file` sem código | Confira o formato (JPG, PNG ou WebP), o tamanho e a conexão; tente novamente. |
+
 ## Editar a descrição de uma categoria
 
 1. Abra **Portfólio** e escolha a categoria.
