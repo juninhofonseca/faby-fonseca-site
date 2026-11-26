@@ -144,8 +144,38 @@ O repositório precisa ser público para usar o Pages e o Pages CMS no plano gra
 ## Gestão de conteúdo
 
 A Faby publica e remove fotos, edita a descrição das categorias e atualiza a home e a página Sobre
-pelo Pages CMS, sem editar código. O passo a passo está em [`docs/admin.md`](docs/admin.md) e o dia
-a dia do formulário em [`docs/contato.md`](docs/contato.md).
+pelo Pages CMS, sem editar código.
+
+### Como incluir imagens pelo Pages CMS
+
+1. Acesse o Pages CMS e selecione o repositório `juninhofonseca/faby-fonseca-site`.
+2. Abra **Portfólio** e escolha a categoria: Casamentos, Ensaios, Família, Newborn ou Eventos.
+3. Em **Fotos**, adicione um novo item.
+4. Preencha:
+   - **Título interno**: identificação da foto.
+   - **Texto alternativo**: descrição objetiva da cena, obrigatória, até 160 caracteres.
+   - **Imagem**: envie o arquivo.
+   - **Ordem**: posição no mosaico (10, 20, 30...).
+   - **Data**: data de publicação.
+   - **Publicada**: deixe ligado para aparecer no site.
+5. Publique e aguarde o workflow **Deploy** terminar.
+
+A imagem é gravada automaticamente em `content/portfolio/<categoria>/imagens/`. Não é preciso criar
+miniaturas: o Astro gera as versões otimizadas.
+
+**Como preparar a imagem**: use JPG, PNG ou WebP; mantenha o original abaixo de **10 MB**; exporte com
+o lado maior de **~2400 px** e qualidade **~80**. A variante usada na galeria fica limitada a 300 KB.
+
+**Home e Sobre**:
+
+- **Home**: abra **Página inicial → Foto de destaque**. A imagem precisa ter largura **e** altura de
+  pelo menos **2400 px**, e o **Texto alternativo da foto** deve ser atualizado.
+- **Sobre**: abra **Sobre → Retrato** e preencha o **Texto alternativo do retrato**, obrigatório
+  quando há imagem.
+
+As cinco categorias são fixas nesta versão; não é possível criar uma sexta pelo painel. O passo a
+passo detalhado e as mensagens de erro estão em [`docs/admin.md`](docs/admin.md). O dia a dia do
+formulário está em [`docs/contato.md`](docs/contato.md).
 
 ## Limites conhecidos
 
