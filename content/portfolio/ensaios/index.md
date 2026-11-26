@@ -5,16 +5,16 @@ description: Ensaios individuais, casais e editoriais em luz natural ou urbana.
 order: 20
 active: true
 photos:
-  - title: Ensaio urbano
-    alt: Retrato de perfil em rua arborizada, com luz suave no fim da tarde.
-    image: imagens/ensaio-urbano.jpg
+  - title: Fendoca
+    alt: Guitarra Fender
+    image: imagens/fendoca-personalizado.jpg
     order: 10
+    published: true
     publishedAt: 2026-08-20
-    published: true
-  - title: Ensaio em luz natural
-    alt: Retrato em ambiente interno iluminado por janela, tons quentes.
-    image: imagens/ensaio-luz-natural.jpg
+  - title: Tagima
+    alt: Guitarra Tagiima
+    image: imagens/jf1-personalizado.jpg
     order: 20
-    publishedAt: 2026-08-22
     published: true
+    publishedAt: 2026-08-22
 ---
