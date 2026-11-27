@@ -464,6 +464,11 @@ anterior continua no ar.
 **Feature**: `005-tema-identidade` | **Data**: 2026-10-25
 **Ambiente**: Windows 11, Node.js v24.19.0, npm 11.17.0, Astro 7.4.2, Chromium (Playwright)
 
+> **Revisão de 2026-11-27**: esta seção registra a implementação anterior, que foi rejeitada
+> visualmente. A [spec](./spec.md), o [plano](./plan.md) e as [tarefas](./tasks.md) foram reescritos
+> para a linguagem do tema DesignPhotographyPortfolio. A validação visual e técnica será refeita
+> depois da nova implementação; os resultados abaixo ficam como histórico.
+
 Resultados dos cenários de [quickstart.md](../specs/005-tema-identidade/quickstart.md) e da suíte
 automatizada. A foto do hero é a foto real aprovada, não o placeholder.
 

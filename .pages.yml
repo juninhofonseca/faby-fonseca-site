@@ -297,24 +297,24 @@ content:
     format: yaml-frontmatter
     fields:
       - name: heroTitle
-        label: Título do destaque
+        label: Título da abertura
         type: string
-        description: Aparece como título principal da home. Até 80 caracteres.
+        description: Aparece no topo da home, em uma faixa curta. Até 80 caracteres.
       - name: heroText
-        label: Frase de apresentação
+        label: Frase de abertura
         type: text
-        description: Resume o trabalho em uma ou duas frases. Até 240 caracteres.
+        description: Uma linha de apresentação. Até 240 caracteres.
       - name: heroImage
-        label: Foto de destaque
+        label: Imagem de abertura
         type: image
         options:
           media: home
       - name: heroAlt
-        label: Texto alternativo da foto
+        label: Texto alternativo da imagem de abertura
         type: string
-        description: Descreva a foto para quem não pode vê-la. Até 160 caracteres.
+        description: Descreva a imagem para quem não pode vê-la. Até 160 caracteres.
       - name: featuredCategories
-        label: Categorias em destaque
+        label: Categorias da grade da home
         type: select
         options:
           multiple: true

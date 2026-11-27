@@ -1,14 +1,15 @@
 # Faby Fonseca Fotografia
 
-Site estático de portfólio fotográfico com identidade editorial, galeria em mosaico por categoria,
-página Sobre, formulário de orçamento com consentimento LGPD e edição de conteúdo pelo Pages CMS.
+Site estático de portfólio fotográfico com a identidade visual do tema
+**DesignPhotographyPortfolio**, galeria em mosaico, página Sobre, formulário de orçamento com
+consentimento LGPD e edição de conteúdo pelo Pages CMS.
 
 ## Stack
 
 - [Astro](https://astro.build/) com saída estática e pipeline de imagens (`sharp`)
 - TypeScript e JavaScript vanilla (sem framework de UI)
 - Conteúdo em Markdown versionado no Git, editado pelo [Pages CMS](https://pagescms.org/)
-- Fontes Cormorant Garamond e Inter auto-hospedadas em `public/fonts/`
+- Fontes Inter (sans) e IBM Plex Mono (mono) auto-hospedadas em `public/fonts/`
 - [Web3Forms](https://web3forms.com/) para entregar os pedidos de orçamento por e-mail
 - GitHub Pages para publicação
 - Playwright, axe-core e Lighthouse CI para qualidade
@@ -35,9 +36,9 @@ O servidor local fica em `http://localhost:4321`.
 | `npm run build` | Gera `dist/` e verifica o orçamento de imagens |
 | `npm run build:test` | Build com chave fictícia do Web3Forms, usado pelos testes |
 | `npm run preview` | Serve o build localmente |
-| `npm run generate:og` | Gera `public/og/default.jpg` a partir da foto do hero |
+| `npm run generate:og` | Gera `public/og/default.jpg` a partir da imagem de abertura |
 | `npm run check` | Verificação de tipos e Astro |
-| `npm run validate:content` | Valida categorias, fotos, home, Sobre e a foto do hero |
+| `npm run validate:content` | Valida categorias, fotos, home, Sobre e a imagem de abertura |
 | `npm run check:images` | Valida originais e variantes de grade |
 | `npm run test:content` | Testes das regras de conteúdo e da identidade |
 | `npm run test:e2e` | Playwright em desktop 1280, tablet 768 e mobile 360 |
@@ -53,8 +54,8 @@ content/
 │       ├── index.md          # nome, slug, descrição, ordem, active e photos[]
 │       └── imagens/          # originais daquela categoria
 ├── home/
-│   ├── index.md              # hero, três categorias em destaque e resumo
-│   └── images/               # foto de destaque
+│   ├── index.md              # abertura curta, imagem de abertura e categorias em destaque
+│   └── images/               # imagem de abertura
 └── sobre/
     ├── index.md              # título, introdução e corpo Markdown completo
     └── images/               # retrato opcional
@@ -69,20 +70,23 @@ As cinco categorias são fixas nesta versão: `casamentos`, `ensaios`, `familia`
 
 A paleta e a tipografia vivem em `src/styles/tokens.css` e não são editáveis pelo painel:
 
-- fundo `#F7F3EE`, superfície `#EFE8DE`, texto `#2B2622`, apoio `#6B615A`;
-- marca `#B5715A` em detalhes, bordas e títulos grandes;
-- links, botões e texto pequeno usam o contraste acessível `#8E5238`;
-- títulos em Cormorant Garamond e corpo em Inter, servidas pelo próprio site.
+- fundo `#FDFAF6`, superfície `#F5F0E8`, texto `#333333`, apoio `#5F5F5F`;
+- monograma e detalhes em laranja `#D97941`, sempre decorativo;
+- links e botões em tinta escura, com contraste AA;
+- navegação e rótulos em IBM Plex Mono; interface e texto corrido em Inter;
+- grade full-bleed em 2/4/6 colunas, sem cartões e sem legendas visíveis.
+
+As fontes são servidas pelo próprio site, sem Google Fonts ou CDN externa.
 
 A imagem padrão de compartilhamento (`public/og/default.jpg`, 1200 × 630) é gerada localmente com
 `npm run generate:og` e versionada.
 
 ## Página inicial, portfólio e Sobre
 
-- A home lê `content/home/index.md`: título e frase do destaque, foto real, texto alternativo, três
-  categorias em destaque, resumo da Faby e link para `/sobre/`.
+- A home lê `content/home/index.md`: abertura curta, imagem de abertura, três categorias em
+  destaque, resumo da Faby e link para `/sobre/`. Não há bloco hero.
 - O portfólio abre em “Todos” e permite filtrar por `?categoria=<slug>` sem recarregar a página,
-  preservando o botão voltar. O mosaico usa CSS columns, sem biblioteca de terceiros.
+  preservando o botão voltar. A grade usa CSS columns em 2/4/6 colunas, sem biblioteca de terceiros.
 - `/sobre/` exibe o texto completo de apresentação, editável no Pages CMS, com caminhos para o
   portfólio e o orçamento.
 
@@ -173,8 +177,8 @@ o lado maior de **~2400 px** e qualidade **~80**. A variante usada na galeria fi
 
 **Home e Sobre**:
 
-- **Home**: abra **Página inicial → Foto de destaque**. A imagem precisa ter largura **e** altura de
-  pelo menos **2400 px**, e o **Texto alternativo da foto** deve ser atualizado.
+- **Home**: abra **Página inicial → Imagem de abertura**. A imagem precisa ter largura **e** altura
+  de pelo menos **2400 px**, e o **Texto alternativo da imagem de abertura** deve ser atualizado.
 - **Sobre**: abra **Sobre → Retrato** e preencha o **Texto alternativo do retrato**, obrigatório
   quando há imagem.
 
@@ -186,6 +190,6 @@ formulário está em [`docs/contato.md`](docs/contato.md).
 
 - As cinco categorias são fixas nesta versão; criar uma sexta exige alteração de código.
 - O limite de 10 MB por original e o formato suportado são verificados no workflow de publicação.
-- O hero precisa ter largura e altura de pelo menos 2400 px e não pode ser o placeholder antigo.
-- As seis fotos atuais do portfólio são amostras; a foto do hero é a foto real aprovada.
+- A imagem de abertura precisa ter largura e altura de pelo menos 2400 px e não pode ser o placeholder antigo.
+- Parte das fotos atuais do portfólio é de amostra; a imagem de abertura é a foto real aprovada.
 - O site continua na URL de projeto do GitHub Pages até a migração para o domínio próprio.

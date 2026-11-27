@@ -1,44 +1,43 @@
-# Contrato de Páginas — Identidade Visual e Portfólio
+# Contrato de Páginas — Adoção do tema DesignPhotographyPortfolio
 
-**Feature**: `005-tema-identidade` | **Data**: 2026-10-25
+**Feature**: `005-tema-identidade` | **Revisão**: 2026-11-27
 
-Define rotas, estrutura de cada página, ganchos de teste, comportamento com e sem JavaScript,
-acessibilidade e metadados. O conteúdo que alimenta as páginas está em
+Define rotas, estrutura, comportamento, acessibilidade e metadados. O conteúdo está em
 [content.md](./content.md).
 
 ## Rotas
 
 | Rota | Arquivo | `og:type` | Indexável | Situação |
 |---|---|---|---|---|
-| `/` | `src/pages/index.astro` | `website` | sim | mantida, redesenhada |
-| `/portfolio/` | `src/pages/portfolio.astro` | `website` | sim | mantida, mosaico + filtro |
-| `/contato/` | `src/pages/contato.astro` | `website` | sim | mantida, novo visual |
-| `/contato/enviado/` | `src/pages/contato/enviado.astro` | `website` | não (`noindex`) | mantida |
-| `/privacidade/` | `src/pages/privacidade.astro` | `article` | sim | mantida, texto atualizado |
-| `/sobre/` | `src/pages/sobre.astro` | `article` | sim | **nova** |
+| `/` | `src/pages/index.astro` | `website` | sim | grade curada, sem hero |
+| `/portfolio/` | `src/pages/portfolio.astro` | `website` | sim | grade plana + filtro |
+| `/contato/` | `src/pages/contato.astro` | `website` | sim | formulário e canais |
+| `/contato/enviado/` | `src/pages/contato/enviado.astro` | `website` | não (`noindex`) | confirmação |
+| `/privacidade/` | `src/pages/privacidade.astro` | `article` | sim | política |
+| `/sobre/` | `src/pages/sobre.astro` | `article` | sim | apresentação |
 
-Todas as rotas usam `withBase()` para links internos e funcionam na raiz do domínio ou na URL de
-projeto do GitHub Pages.
+Todas as rotas usam `withBase()` para links internos.
 
 ## Estrutura compartilhada (`BaseLayout.astro`)
 
-```
+```html
 <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 <header class="site-header" data-site-header>
-  <a class="site-logo" href="/" data-site-logo>
-    <span class="site-logo__name">Faby Fonseca</span>
-    <span class="site-logo__role">Fotografia</span>
-  </a>
+  <a class="site-wordmark" href="/" data-site-logo>Faby Fonseca</a>
+  <a class="site-monogram" href="/" aria-label="Faby Fonseca — início">FF</a>
   <nav aria-label="Navegação principal">
-    <a href="/" data-nav-link="inicio">Início</a>
+    <a href="/" data-nav-link="todos">Todos</a>
     <a href="/portfolio/" data-nav-link="portfolio">Portfólio</a>
+    <a href="/sobre/" data-nav-link="sobre">Sobre</a>
     <a href="/contato/" data-nav-link="contato">Contato</a>
+    <a href="/contato/" data-header-cta>Orçamento</a>
   </nav>
-  <a class="button button--ghost" href="/contato/" data-header-cta>Solicitar orçamento</a>
 </header>
 <main id="conteudo">…</main>
 <footer class="site-footer" data-site-footer>
-  <a href="https://www.instagram.com/faby.fonseca.fotografia/" data-footer-instagram>@faby.fonseca.fotografia</a>
+  <a href="mailto:…">e-mail</a>
+  <a href="https://wa.me/…">WhatsApp</a>
+  <a href="https://www.instagram.com/faby.fonseca.fotografia/" data-footer-instagram>Instagram</a>
   <a href="/sobre/" data-footer-link="sobre">Sobre</a>
   <a href="/privacidade/" data-footer-link="privacidade">Política de Privacidade</a>
 </footer>
@@ -46,108 +45,105 @@ projeto do GitHub Pages.
 
 Regras:
 
-- O logo é texto; “Faby Fonseca” em `--font-display` e “Fotografia” em `--font-body`, dentro de um
-  único link para `/`.
-- O item de menu da página atual recebe `aria-current="page"` e indicador visual (borda inferior),
-  nunca apenas cor.
-- O CTA do cabeçalho tem no mínimo 44 × 44 px, borda `1px solid var(--color-accent)` e fundo
-  transparente.
-- Em 360 px, logo, menu e CTA quebram em linhas sem rolagem horizontal; nenhum item é escondido.
-- O rodapé mostra Instagram, e-mail e WhatsApp, além de Sobre e Política de Privacidade.
-- `theme-color` = `#F7F3EE`.
-- Preload dos dois WOFF2 `latin`; nenhuma requisição a domínio de fonte externo.
+- Cabeçalho em três zonas: marca à esquerda, monograma “FF” no centro e navegação à direita.
+- Navegação em IBM Plex Mono, caixa alta, com `aria-current="page"` no item atual.
+- O CTA de orçamento é um link discreto, não um botão grande.
+- Alvos ≥ 44 × 44 px; em 360 px as zonas quebram em linhas sem rolagem horizontal.
+- `theme-color` = `#FDFAF6`.
+- Preload de Inter e IBM Plex Mono latin; nenhuma fonte externa.
+- Rodapé minimalista com os mesmos canais e links.
 
-### Metadados por página
+## Metadados por página
 
 | Página | `title` | `description` |
 |---|---|---|
-| `/` | `Faby Fonseca Fotografia` | Fotografia de casamentos, ensaios, família, newborn e eventos por Faby Fonseca. |
+| `/` | `Faby Fonseca Fotografia` | Fotografia de casamentos, ensaios, família, newborn e eventos. |
 | `/portfolio/` | `Portfólio \| Faby Fonseca Fotografia` | Galeria de casamentos, ensaios, família, newborn e eventos. |
 | `/sobre/` | `Sobre \| Faby Fonseca Fotografia` | Conheça Faby Fonseca e sua forma de fotografar histórias. |
 | `/contato/` | `Contato \| Faby Fonseca Fotografia` | Solicite um orçamento para casamentos, ensaios, família, newborn ou eventos. |
-| `/privacidade/` | `Política de Privacidade \| Faby Fonseca Fotografia` | Como os dados do formulário são coletados, usados, compartilhados e excluídos. |
-| `/contato/enviado/` | `Pedido enviado \| Faby Fonseca Fotografia` | Confirmação do envio do pedido de orçamento. |
+| `/privacidade/` | `Política de Privacidade \| Faby Fonseca Fotografia` | Como os dados do formulário são tratados. |
+| `/contato/enviado/` | `Pedido enviado \| Faby Fonseca Fotografia` | Confirmação do envio. |
 
 Todas as páginas públicas têm `canonical` absoluto, `og:title`, `og:description`, `og:image`,
-`og:url`, `og:type` e `twitter:card=summary_large_image`. `/contato/enviado/` recebe
-`<meta name="robots" content="noindex">`.
+`og:url`, `og:type` e `twitter:card=summary_large_image`.
 
 ## `/` — Início
 
-Ordem visual:
+Estrutura:
 
-1. **Hero** (`data-home-hero`): `h1` com `heroTitle`, parágrafo com `heroText`, dois CTAs
-   (`data-home-cta="portfolio"` → `/portfolio/`, `data-home-cta="orcamento"` → `/contato/`) e a foto
-   real em retrato (`heroImage`, `heroAlt`).
-2. **Categorias em destaque**: três cartões (`data-home-category="<slug>"`) com foto publicada da
-   categoria, nome, descrição e link para `/portfolio/?categoria=<slug>`.
-3. **Sobre**: `h2` (`aboutTitle`), resumo (`aboutSummary`), link “Conhecer a Faby” para `/sobre/`
-   (`data-home-sobre-link`).
-4. **CTA final**: “Solicitar orçamento” (`data-home-cta="orcamento-final"` → `/contato/`).
+```html
+<h1 data-home-title>{heroTitle}</h1>
+<p data-home-lead>{heroText}</p>
+<a data-home-portfolio href="/portfolio/">Ver portfólio</a>
+<a data-home-about href="/sobre/">Sobre a Faby</a>
+<a data-home-budget href="/contato/">Solicitar orçamento</a>
+
+<div class="masonry" data-home-grid>
+  <a data-photo-card data-photo-category="…" …>…</a>
+  … heroImage como primeiro tile + fotos das categorias em destaque
+</div>
+
+<section data-home-about-summary>
+  <h2>{aboutTitle}</h2>
+  <p>{aboutSummary}</p>
+  <a data-home-sobre-link href="/sobre/">Conhecer a Faby</a>
+</section>
+```
 
 Regras:
 
-- A foto do hero é a única imagem `loading="eager"` + `fetchpriority="high"`; as demais são lazy.
-- O hero usa `width`/`height` reais para reservar espaço (CLS 0).
-- A foto é exibida em retrato 3:4 com `object-fit: cover` e `object-position` ajustado para preservar
-  o assunto; ponto de partida `object-position: 72% center`, validado visualmente em 360, 768 e 1280 px,
-  sem cortar o rosto ou as mãos.
-- O cartão de categoria sem foto publicada mostra um fundo `--color-surface` com o nome, sem imagem
-  quebrada.
+- Sem bloco hero, sem cartões de categoria e sem botão grande.
+- A abertura é curta: um `h1`, uma linha de texto e links discretos.
+- A grade é full-bleed, em 2/4/6 colunas, com gap de 4 px.
+- O primeiro tile é `heroImage`; os demais são as fotos publicadas das três categorias em
+  `featuredCategories`.
+- A imagem de abertura pode ser `loading="eager"` + `fetchpriority="high"`; as demais são lazy.
+- O resumo da Faby fica em um bloco curto abaixo da grade, com link para `/sobre/`.
 
 ## `/portfolio/` — Portfólio
 
 Estrutura:
 
-```
+```html
 <h1>Portfólio</h1>
 <nav aria-label="Filtrar por categoria">
-  <a href="/portfolio/" data-category-link="todos" aria-current="page">Todos</a>
-  <a href="/portfolio/?categoria=casamentos" data-category-link="casamentos">Casamentos</a>
-  … (ensaios, familia, newborn, eventos)
+  <a data-category-link="todos" aria-current="page">Todos</a>
+  <a data-category-link="casamentos">Casamentos</a>
+  … ensaios, familia, newborn, eventos
 </nav>
-<section data-gallery-section="casamentos" aria-labelledby="categoria-casamentos">
-  <h2 id="categoria-casamentos">Casamentos</h2>
-  <p>descrição curta</p>
-  <ul class="gallery-grid" role="list">
-    <li><a data-photo-card data-full-src="…" data-alt="…" data-title="…">…</a></li>
-  </ul>
-</section>
-… demais categorias
+<div class="masonry" data-gallery-grid>
+  <a data-photo-card data-photo-category="casamentos" …>…</a>
+  … todas as fotos publicadas
+</div>
+<p data-gallery-empty hidden>Em breve novas fotos nesta categoria.</p>
 <Lightbox label="Fotos do portfólio" />
 ```
 
 Regras:
 
-- **Sem query string**, todas as seções ficam visíveis e “Todos” recebe `aria-current="page"`.
-- **Com `?categoria=<slug>` válido**, apenas a seção correspondente fica visível; as outras recebem
-  `hidden`. Categoria inválida cai em “Todos”.
-- O clique no filtro atualiza a URL com `history.pushState`; o botão voltar dispara `popstate` e
-  restaura a visão anterior. A página não recarrega.
-- O filtro é progressivo: o HTML sai com todas as seções para funcionar sem JavaScript; um script
-  curto aplica o `hidden` ao carregar quando há query.
-- O mosaico usa CSS columns (1 / 2 / 3 colunas em 360 / 640 / 1024 px), `break-inside: avoid`, sem
-  recorte e sem rolagem horizontal.
-- Cada seção mantém `h2` e descrição; categoria vazia mostra “Em breve novas fotos nesta categoria.”
-- O CTA de orçamento (`data-budget-cta`) aponta para `/contato/?categoria=<slug>` da categoria
-  visível; sem filtro, aponta para `/contato/`.
-- O lightbox percorre apenas os cartões visíveis, na ordem do DOM: em “Todos”, todas as fotos; com
-  filtro, apenas as da seção visível.
-- A ordem do DOM é a ordem definida (`order`), mesmo que o CSS columns mude a posição visual.
+- “Todos” é o padrão; todos os cartões ficam visíveis.
+- Com `?categoria=<slug>` válido, apenas os cartões daquela categoria ficam visíveis; os demais
+  recebem `hidden`.
+- O clique no filtro atualiza a URL com `pushState`; o botão voltar dispara `popstate`.
+- Categoria inválida cai em “Todos”.
+- Categoria sem fotos mostra a mensagem de estado vazio.
+- O CTA de orçamento aponta para `/contato/?categoria=<slug>` quando há filtro e para `/contato/` em
+  “Todos”.
+- A grade usa 2/4/6 colunas e não recorta as imagens.
+- A ordem do DOM é a ordem editorial; o lightbox segue o DOM.
 
-### Lightbox (`Lightbox.astro` + `lightbox.client.ts`)
+## Lightbox
 
-- Abre ao clicar/ativar um `[data-photo-card]`; exibe a variante ampliada, `alt` e título.
-- `Esc` fecha; setas esquerda/direita navegam em ciclo; os botões “Anterior” e “Próxima” são
-  operáveis por teclado.
-- O foco fica preso no diálogo enquanto aberto e retorna ao cartão de origem ao fechar.
-- `[data-lightbox-position]` anuncia “Foto N de M” com `aria-live="polite"`.
-- Sem JavaScript, cada cartão continua sendo um link direto para a imagem ampliada
-  (`href={data-full-src}`), então a foto permanece acessível.
+- Abre ao clicar/ativar um `[data-photo-card]`.
+- Exibe imagem ampliada, título e texto alternativo.
+- `Esc` fecha; setas e botões navegam em ciclo.
+- Foco preso no diálogo; retorno ao cartão de origem ao fechar.
+- Posição anunciada em `[data-lightbox-position]` com `aria-live="polite"`.
+- Sem JavaScript, o cartão abre a imagem ampliada diretamente.
 
 ## `/sobre/` — Sobre
 
-```
+```html
 <article data-about-page>
   <h1>{title}</h1>
   <p class="page-intro">{intro}</p>
@@ -160,99 +156,81 @@ Regras:
 
 Regras:
 
-- O texto completo é o mesmo do site atual, em pt-BR, sem dados inventados.
-- A página é alcançável pelo link “Conhecer a Faby” na home e por “Sobre” no rodapé de todas as
-  páginas.
+- Tipografia sans/mono; sem hero editorial.
+- Texto completo, em pt-BR, sem dados inventados.
+- Alcançável pela home e pelo rodapé.
 - `updatedAt`, quando presente, aparece como “Atualizado em dd/mm/aaaa”.
-- O retrato é opcional; se existir, tem `alt` obrigatório.
 
 ## `/contato/` — Contato
 
-Mantém o comportamento atual, com o novo visual:
-
-- `h1` “Contato”, introdução, WhatsApp com mensagem pré-preenchida (`data-contact-whatsapp`),
-  Instagram (`data-contact-instagram`) e e-mail (`data-contact-email`).
+- `h1` “Contato”, introdução, WhatsApp (`data-contact-whatsapp`), Instagram
+  (`data-contact-instagram`) e e-mail (`data-contact-email`).
 - Formulário (`data-contact-form`) com nome, telefone/WhatsApp, e-mail, categoria
   (`data-category-select`), data, detalhes e consentimento LGPD.
 - Categoria pré-selecionada por `?categoria=<slug>` com aviso (`data-category-note`).
-- Botão de envio e estados de erro/sucesso com `role="status"`/`role="alert"` e associação por
-  `aria-describedby`.
-- Link para `/privacidade/` e versão do consentimento.
-- Sem JavaScript, o formulário envia por `POST` para o Web3Forms e redireciona para
-  `/contato/enviado/`.
+- Estados de erro/sucesso com `role="status"`/`role="alert"`.
+- Sem JavaScript, envio POST nativo para o Web3Forms e redirect para `/contato/enviado/`.
 
-## `/privacidade/` — Política de Privacidade
+## `/privacidade/` — Política
 
-- Mantém as 11 seções e a estrutura LGPD atuais.
-- Atualiza a data de vigência (`PRIVACY_VERSION`/`PRIVACY_EFFECTIVE_AT`) e o texto de
-  consentimento.
-- Afirma explicitamente que o site **não usa analytics, cookies de medição ou rastreadores**.
-- Lista o Web3Forms como operador do envio, os dados coletados, a finalidade, o prazo de retenção e
-  os direitos do titular.
-- `og:type=article`; link para e-mail e WhatsApp.
+- Mantém as 11 seções e a estrutura LGPD.
+- Atualiza a data de vigência e o texto de consentimento.
+- Afirma explicitamente que não há analytics, cookies de medição ou rastreadores.
+- Lista o Web3Forms, os dados, a finalidade, a retenção e os direitos.
 
 ## `/contato/enviado/` — Confirmação
 
-- Mantém o texto de confirmação, o prazo de resposta e os caminhos de contato.
+- Mantém o texto de confirmação e os caminhos de contato.
 - `noindex` e fora do sitemap.
-- Link de volta ao portfólio.
 
 ## Comportamento sem JavaScript
 
 | Recurso | Sem JS |
 |---|---|
 | Navegação e conteúdo | completo |
-| Filtro do portfólio | todas as categorias visíveis; links `?categoria=` recarregam a página e o servidor estático entrega todas as seções |
-| Mosaico | completo (CSS) |
-| Lightbox | cada cartão abre a imagem ampliada em nova página |
-| Formulário | envio POST nativo + redirect para `/contato/enviado/` |
-| Fontes | fallback de sistema, texto visível |
-
-Nenhum conteúdo essencial depende de script (FR-019).
+| Filtro | todos os cartões visíveis; links `?categoria=` recarregam a página |
+| Grade | completa (CSS) |
+| Lightbox | cada cartão abre a imagem ampliada |
+| Formulário | POST nativo + redirect |
 
 ## Acessibilidade
 
-- Um único `h1` por página; hierarquia `h1 → h2 → h3` sem saltos.
-- Landmarks: `header`, `nav` com rótulo, `main#conteudo`, `footer`.
-- Skip link visível ao receber foco.
-- Foco visível em todos os elementos interativos (`outline: 3px solid var(--color-focus)`).
-- Alvos de toque ≥ 44 × 44 px, inclusive no menu e no filtro.
-- Contraste AA em texto, botões, legendas e bordas de campo (ver `data-model.md`).
-- `prefers-reduced-motion`: transições desativadas; nenhuma animação é obrigatória.
-- Imagens sempre com `alt`; imagens decorativas com `alt=""` e `aria-hidden="true"` quando não
-  acrescentam informação.
-- Zoom de 200% e 360 px sem corte de texto ou rolagem horizontal.
+- Um `h1` por página; hierarquia `h1 → h2 → h3`.
+- Landmarks: `header`, `nav` rotulado, `main#conteudo`, `footer`.
+- Skip link visível ao foco.
+- Foco visível (`outline: 3px solid var(--color-focus)`).
+- Alvos ≥ 44 × 44 px.
+- Contraste AA; laranja decorativo nunca em texto pequeno.
+- `prefers-reduced-motion`: transições desativadas.
+- Imagens com `alt`; decorativas com `alt=""`.
 
-## Ganchos de teste preservados
+## Ganchos de teste
 
 | Gancho | Onde | Uso |
 |---|---|---|
-| `data-home-hero` | home | hero |
-| `data-home-cta` | home | CTAs (`portfolio`, `orcamento`, `orcamento-final`) |
-| `data-home-category` | home | cartão de categoria |
-| `data-home-sobre-link` | home | link para `/sobre/` |
+| `data-site-header` / `data-site-logo` / `data-header-cta` | cabeçalho | identidade e CTA |
+| `data-nav-link` | cabeçalho | navegação |
+| `data-home-title` / `data-home-lead` | home | abertura curta |
+| `data-home-grid` | home | grade curada |
+| `data-home-sobre-link` | home | link para Sobre |
+| `data-home-budget` | home | orçamento |
 | `data-category-link` | portfólio | filtro (inclui `todos`) |
-| `data-gallery-section` | portfólio | seção por categoria |
-| `data-photo-card` | portfólio | cartão de foto |
+| `data-gallery-grid` | portfólio | grade plana |
+| `data-photo-card` / `data-photo-category` | grade | cartões e filtro |
+| `data-gallery-empty` | portfólio | estado vazio |
 | `data-lightbox*` | portfólio | diálogo e controles |
-| `data-budget-cta` | portfólio | CTA de orçamento da categoria |
-| `data-contact-*` | contato | campos, canais e estados |
-| `data-category-select` / `data-category-note` | contato | pré-seleção |
-| `data-footer-instagram` | rodapé | Instagram |
-| `data-footer-link` | rodapé | Sobre e Privacidade |
-| `data-site-header` / `data-header-cta` | cabeçalho | identidade e CTA |
-| `data-about-page` / `data-about-cta` | sobre | página e CTAs |
-
-Os testes existentes que assumem exatamente cinco links de categoria ou o filtro escondendo uma
-categoria por vez serão atualizados para o comportamento “Todos + filtro” descrito acima.
+| `data-budget-cta` | portfólio | orçamento da categoria |
+| `data-contact-*` / `data-category-select` | contato | canais e formulário |
+| `data-footer-instagram` / `data-footer-link` | rodapé | links |
+| `data-about-page` / `data-about-cta` | Sobre | página e CTAs |
 
 ## Critérios de aceite por página
 
 | Página | Aceite |
 |---|---|
-| `/` | paleta e tipografia aplicadas; hero real; três categorias; resumo + “Conhecer a Faby”; LCP < 3 s |
-| `/portfolio/` | cinco seções na ordem; “Todos” padrão; filtro com URL e voltar; mosaico sem corte; lightbox com foco |
-| `/sobre/` | texto completo; links para portfólio e orçamento; alcançável pela home e rodapé |
-| `/contato/` | WhatsApp pré-preenchido; Instagram e e-mail corretos; formulário LGPD funcional |
-| `/privacidade/` | 11 seções; data atualizada; ausência de analytics declarada |
+| `/` | sem hero; abertura curta; grade 2/4/6; sans/mono; caminhos discretos |
+| `/portfolio/` | grade plana; “Todos” padrão; filtro com URL e voltar; lightbox |
+| `/sobre/` | sans/mono; texto completo; CTAs; alcançável pela home e rodapé |
+| `/contato/` | canais corretos; formulário LGPD; visual neutro |
+| `/privacidade/` | 11 seções; data atualizada; ausência de rastreadores |
 | `/contato/enviado/` | confirmação; `noindex`; caminhos de contato |

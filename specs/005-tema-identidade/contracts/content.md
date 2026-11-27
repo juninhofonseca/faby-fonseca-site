@@ -1,6 +1,6 @@
-# Contrato de Conteúdo — Identidade Visual e Portfólio
+# Contrato de Conteúdo — Adoção do tema DesignPhotographyPortfolio
 
-**Feature**: `005-tema-identidade` | **Data**: 2026-10-25
+**Feature**: `005-tema-identidade` | **Data**: 2026-11-27
 
 Define o formato que a Faby edita no Pages CMS e que o site consome no build. Qualquer mudança aqui
 exige atualização de `src/content.config.ts`, `.pages.yml`, `scripts/validate-content.mjs`,
@@ -117,17 +117,19 @@ aboutSummary: A fotografia é a minha forma de guardar o que passa rápido. Acom
 
 | Campo | Tipo | Obrigatório | Contrato |
 |---|---|---|---|
-| `heroTitle` | string | sim | 1–80 caracteres; único `h1` da home |
-| `heroText` | string | sim | 1–240 caracteres |
-| `heroImage` | image | sim | `images/<arquivo>`; **largura e altura ≥ 2400 px**; ≤ 10 MB |
-| `heroAlt` | string | sim | 1–160 caracteres; descreve a imagem atual |
-| `featuredCategories` | string[] | sim | exatamente 3 slugs distintos, todos ativos; a exibição segue `order` da categoria |
+| `heroTitle` | string | sim | 1–80 caracteres; `h1` da abertura curta |
+| `heroText` | string | sim | 1–240 caracteres; uma linha de apresentação |
+| `heroImage` | image | sim | `images/<arquivo>`; **largura e altura ≥ 2400 px**; ≤ 10 MB; primeiro tile da grade |
+| `heroAlt` | string | sim | 1–160 caracteres; descreve a imagem de abertura |
+| `featuredCategories` | string[] | sim | exatamente 3 slugs distintos, todos ativos; define as categorias da grade da home |
 | `aboutTitle` | string | sim | 1–60 caracteres |
 | `aboutSummary` | string | sim | 1–400 caracteres |
 
-`heroImage` aceita `jpg`, `jpeg`, `png` e `webp`. A exibição é retrato 3:4 com recorte que preserva o
-assunto. A foto atual (`hero-home.jpg`, 4898 × 3266 px) está aprovada; o recorte e o `alt` também.
-Qualquer arquivo com largura ou altura abaixo de 2400 px **não** passa na validação.
+Os campos `hero*` são mantidos por compatibilidade com o conteúdo e o Pages CMS, mas **não formam
+um bloco hero**. Na home, `heroTitle`/`heroText` são uma abertura curta e `heroImage` é o primeiro
+tile da grade. A imagem é exibida com proporção natural, sem recorte que remova o assunto. A foto
+atual (`hero-home.jpg`, 4898 × 3266 px) está aprovada; o `alt` também. Qualquer arquivo com largura
+ou altura abaixo de 2400 px **não** passa na validação.
 
 ## Frontmatter da página Sobre
 
@@ -265,8 +267,9 @@ content:
     path: content/home/index.md
     format: yaml-frontmatter
     fields:
-      # heroTitle, heroText, heroImage (media: home), heroAlt,
-      # featuredCategories como select múltiplo (ver abaixo), aboutTitle, aboutSummary
+      # heroTitle/heroText como abertura curta, heroImage (media: home) como
+      # primeiro tile, heroAlt, featuredCategories como select múltiplo (ver abaixo),
+      # aboutTitle e aboutSummary
 
   - name: sobre
     label: Sobre
@@ -295,7 +298,7 @@ CMS exige uma coleção configurada para `reference`:
 
 ```yaml
 - name: featuredCategories
-  label: Categorias em destaque
+  label: Categorias da grade da home
   type: select
   options:
     multiple: true
@@ -330,22 +333,20 @@ certa. Alternativas (fonte única, `type: tree`, referência a outra coleção) 
 - Limite do original: 10 MB.
 - Nome do arquivo: slug seguro, sem espaços nem acentos (`rename: safe` no CMS).
 - Exportação recomendada para a galeria: lado maior de 2400 px, qualidade ~80.
-- Hero: largura e altura ≥ 2400 px; exibição em retrato 3:4 com recorte que preserva o assunto.
+- Imagem de abertura: largura e altura ≥ 2400 px; exibida como primeiro tile da grade, com
+  proporção natural e sem recorte que remova o assunto.
 - Variante de listagem: ≤ 300 KB (WebP, larguras 480/960/1440 conforme o breakpoint).
 - Toda imagem tem `alt` descritivo em português do Brasil, sem “imagem de...” redundante.
 
-## Migração
+## Estado atual do conteúdo
 
-1. Criar as cinco pastas em `content/portfolio/` com `index.md`.
-2. Mover as seis imagens para a pasta da categoria correspondente.
-3. Converter cada foto em item de `photos[]`, preservando título, alt, ordem, data e situação.
-4. Criar `content/sobre/index.md` com o texto completo que hoje está em `aboutText` no corpo Markdown e
-   o `intro` com a primeira frase existente de `heroText`.
-5. Reduzir a home a `aboutSummary` + link.
-6. Remover `content/categories/` e `content/photos/` no mesmo commit.
-7. Atualizar schema, CMS, scripts e testes.
+1. As cinco pastas existem em `content/portfolio/`, cada uma com `index.md` e `imagens/`.
+2. As fotos vivem em `photos[]`, com imagem em `imagens/<arquivo>`.
+3. `content/sobre/index.md` contém o texto completo no corpo Markdown.
+4. A home tem abertura curta, imagem de abertura, três categorias em destaque e resumo.
+5. `content/categories/` e `content/photos/` não existem mais.
 
-Nenhum texto é reescrito na migração.
+Nenhum texto é reescrito nesta reformulação visual.
 
 ## Invariantes verificadas no build
 
@@ -355,14 +356,14 @@ Nenhum texto é reescrito na migração.
 3. Todo `alt` publicado é não vazio e ≤ 160 caracteres.
 4. Toda `image` referenciada existe, tem extensão suportada e original ≤ 10 MB.
 5. Toda variante de listagem ≤ 300 KB.
-6. O hero tem largura e altura ≥ 2400 px, é exibido em retrato 3:4 preservando o assunto e tem
-   `alt` descritivo.
+6. A imagem de abertura tem largura e altura ≥ 2400 px, não é o placeholder antigo, é exibida com
+   proporção natural preservando o assunto e tem `alt` descritivo.
 7. `featuredCategories` tem exatamente três slugs ativos e distintos.
 8. A página Sobre tem `title`, `intro` e corpo Markdown (`body`) não vazios; `imageAlt` existe se
    houver `image`.
 9. Nenhum arquivo de demonstração do tema é publicado.
 
-A aprovação editorial da foto do hero (identidade, recorte e `alt`) é registrada no checklist de
+A aprovação editorial da imagem de abertura (identidade, recorte e `alt`) é registrada no checklist de
 release, porque não é verificável por código.
 
 Falha em qualquer invariante interrompe o build com o arquivo e o campo responsáveis na mensagem. O
@@ -374,8 +375,8 @@ deploy não acontece até a correção; o site anterior continua no ar.
 2. Para publicar uma foto: adicionar um item em **Fotos**, enviar a imagem, preencher título, texto
    alternativo, ordem e marcar **Publicada**.
 3. Para alterar a descrição: editar **Descrição curta** e publicar.
-4. Para editar a home: abrir **Página inicial**, alterar textos ou trocar a foto de destaque e o
-   respectivo texto alternativo.
+4. Para editar a home: abrir **Página inicial**, alterar a abertura curta, trocar a imagem de
+   abertura e o respectivo texto alternativo, e escolher as três categorias da grade.
 5. Para editar a apresentação: abrir **Sobre** e alterar a **Introdução** ou o **Texto de
    apresentação** (editor rich-text).
 6. Publicar e aguardar o workflow **Deploy**.

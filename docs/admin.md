@@ -65,19 +65,20 @@ estrutura do site nesta versão. Não é possível ocultar ou criar uma sexta ca
 
 1. Abra **Página inicial** no menu do Pages CMS.
 2. Ajuste os campos:
-   - **Título do destaque**: a frase principal da home (até 80 caracteres).
-   - **Frase de apresentação**: resume o trabalho em uma ou duas frases (até 240 caracteres).
-   - **Foto de destaque**: envie o arquivo. A imagem fica em `content/home/images/`.
-   - **Texto alternativo da foto**: descreva a foto atual para quem não pode vê-la (até 160
-     caracteres). Não deixe o texto da imagem anterior.
-   - **Categorias em destaque**: selecione exatamente **três** categorias. A ordem dos cartões segue
-     a ordem do portfólio (10, 20, 30...), não a ordem do clique.
+   - **Título da abertura**: a frase principal do topo da home (até 80 caracteres).
+   - **Frase de abertura**: uma linha de apresentação (até 240 caracteres).
+   - **Imagem de abertura**: envie o arquivo. A imagem fica em `content/home/images/` e vira o
+     primeiro tile da grade.
+   - **Texto alternativo da imagem de abertura**: descreva a imagem para quem não pode vê-la (até
+     160 caracteres). Não deixe o texto da imagem anterior.
+   - **Categorias da grade da home**: selecione exatamente **três** categorias. A ordem das fotos
+     segue a ordem do portfólio (10, 20, 30...), não a ordem do clique.
    - **Título da seção sobre a Faby**: até 60 caracteres.
    - **Resumo sobre a Faby**: até 400 caracteres. O texto completo fica na página Sobre.
 3. Publique e aguarde o workflow **Deploy** terminar.
 
-A foto do hero precisa ter largura e altura de pelo menos **2400 px**. O texto alternativo não pode
-descrever a foto provisória antiga.
+A imagem de abertura precisa ter largura e altura de pelo menos **2400 px**. O texto alternativo não
+pode descrever a foto provisória antiga.
 
 ## Editar a página Sobre
 
