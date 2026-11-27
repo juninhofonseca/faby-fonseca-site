@@ -29,13 +29,13 @@ function contrast(foreground, background) {
   return (lighter + 0.05) / (darker + 0.05);
 }
 
-test('mantém a paleta aprovada nos tokens', () => {
-  assert.equal(color('bg').toLowerCase(), '#f7f3ee');
-  assert.equal(color('surface').toLowerCase(), '#efe8de');
-  assert.equal(color('text').toLowerCase(), '#2b2622');
-  assert.equal(color('muted').toLowerCase(), '#6b615a');
-  assert.equal(color('brand').toLowerCase(), '#b5715a');
-  assert.equal(color('accent').toLowerCase(), '#8e5238');
+test('mantém a paleta neutra aprovada', () => {
+  assert.equal(color('bg').toLowerCase(), '#fdfaf6');
+  assert.equal(color('surface').toLowerCase(), '#f5f0e8');
+  assert.equal(color('text').toLowerCase(), '#333333');
+  assert.equal(color('muted').toLowerCase(), '#5f5f5f');
+  assert.equal(color('mark').toLowerCase(), '#d97941');
+  assert.equal(color('border').toLowerCase(), '#e3ded6');
 });
 
 test('atinge contraste AA nos pares usados', () => {
@@ -43,11 +43,8 @@ test('atinge contraste AA nos pares usados', () => {
     ['text', 'bg', 4.5],
     ['muted', 'bg', 4.5],
     ['muted', 'surface', 4.5],
-    ['accent', 'bg', 4.5],
-    ['accent', 'surface', 4.5],
-    ['accent-contrast', 'accent', 4.5],
-    ['brand', 'bg', 3],
-    ['border-strong', 'bg', 3],
+    ['bg', 'text', 4.5],
+    ['text', 'border', 4.5],
   ];
 
   for (const [foreground, background, minimum] of pairs) {
@@ -59,21 +56,27 @@ test('atinge contraste AA nos pares usados', () => {
   }
 });
 
-test('não usa #B5715A como cor de texto pequeno', () => {
-  assert.doesNotMatch(globalCss, /(?:^|\s)color:\s*var\(--color-brand\)/im);
-  assert.doesNotMatch(globalCss, /(?:^|\s)color:\s*#b5715a/im);
+test('mantém o laranja como decorativo, nunca como texto', () => {
+  assert.ok(contrast(color('mark'), color('bg')) < 3);
+  assert.doesNotMatch(globalCss, /(?:^|\s)color:\s*var\(--color-mark\)/im);
+  assert.doesNotMatch(globalCss, /(?:^|\s)color:\s*#d97941/im);
+});
+
+test('não usa a serifada editorial anterior', () => {
+  assert.doesNotMatch(globalCss, /Cormorant/i);
+  assert.doesNotMatch(tokens, /Cormorant/i);
 });
 
 test('não contém nenhuma das cores roxas do tema padrão', () => {
   const purples = [
-    '#7C3AED',
-    '#8B5CF6',
-    '#A855F7',
-    '#6D28D9',
-    '#5B21B6',
-    '#4C1D95',
-    '#9333EA',
-    '#C084FC',
+    '#7c3aed',
+    '#8b5cf6',
+    '#a855f7',
+    '#6d28d9',
+    '#5b21b6',
+    '#4c1d95',
+    '#9333ea',
+    '#c084fc',
   ];
 
   const css = readdirSync(stylesDir)
@@ -83,6 +86,13 @@ test('não contém nenhuma das cores roxas do tema padrão', () => {
     .toLowerCase();
 
   for (const purple of purples) {
-    assert.equal(css.includes(purple.toLowerCase()), false, `Cor roxa encontrada: ${purple}.`);
+    assert.equal(css.includes(purple), false, `Cor roxa encontrada: ${purple}.`);
   }
+});
+
+test('define a grade 2/4/6 e o gap mínimo', () => {
+  assert.match(globalCss, /columns:\s*2/);
+  assert.match(globalCss, /columns:\s*4/);
+  assert.match(globalCss, /columns:\s*6/);
+  assert.match(tokens, /--grid-gap:\s*4px/);
 });

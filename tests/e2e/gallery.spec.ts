@@ -1,9 +1,7 @@
 import { test, expect } from '@playwright/test';
 
-const SLUGS = ['casamentos', 'ensaios', 'familia', 'newborn', 'eventos'] as const;
-
-test.describe('Galeria por categoria', () => {
-  test('lista Todos e as cinco categorias na ordem definida', async ({ page }) => {
+test.describe('Portfólio e filtro', () => {
+  test('lista Todos e as cinco categorias', async ({ page }) => {
     await page.goto('/portfolio/');
 
     await expect(page.locator('[data-category-link]')).toHaveText([
@@ -14,23 +12,28 @@ test.describe('Galeria por categoria', () => {
       'Newborn',
       'Eventos',
     ]);
-  });
-
-  test('abre em Todos com todas as seções visíveis', async ({ page }) => {
-    await page.goto('/portfolio/');
-
-    for (const slug of SLUGS) {
-      await expect(page.locator(`[data-gallery-section="${slug}"]`)).toBeVisible();
-    }
-
     await expect(page.locator('[data-category-link="todos"]')).toHaveAttribute(
       'aria-current',
       'page',
     );
+  });
+
+  test('abre com todos os cartões visíveis e sem estado vazio', async ({ page }) => {
+    await page.goto('/portfolio/');
+
+    const cards = page.locator('[data-gallery-grid] [data-photo-card]');
+    const count = await cards.count();
+    expect(count).toBeGreaterThan(5);
+
+    for (const card of await cards.all()) {
+      await expect(card).toBeVisible();
+    }
+
+    await expect(page.locator('[data-gallery-empty]')).toBeHidden();
     await expect(page.locator('[data-budget-cta]')).toHaveAttribute('href', '/contato/');
   });
 
-  test('filtra sem recarregar e atualiza a URL', async ({ page }) => {
+  test('filtra sem recarregar, atualiza a URL e o orçamento', async ({ page }) => {
     await page.goto('/portfolio/');
     await page.evaluate(() => {
       (window as Window & { __noReload?: boolean }).__noReload = true;
@@ -39,12 +42,21 @@ test.describe('Galeria por categoria', () => {
     await page.getByRole('link', { name: 'Ensaios' }).click();
 
     await expect(page).toHaveURL(/categoria=ensaios/);
-    await expect(page.locator('[data-gallery-section="ensaios"]')).toBeVisible();
-    await expect(page.locator('[data-gallery-section="casamentos"]')).toBeHidden();
     await expect(page.locator('[data-category-link="ensaios"]')).toHaveAttribute(
       'aria-current',
       'page',
     );
+
+    const cards = page.locator('[data-gallery-grid] [data-photo-card]');
+    for (const card of await cards.all()) {
+      const category = await card.getAttribute('data-photo-category');
+      if (category === 'ensaios') {
+        await expect(card).toBeVisible();
+      } else {
+        await expect(card).toBeHidden();
+      }
+    }
+
     await expect(page.locator('[data-budget-cta]')).toHaveAttribute(
       'href',
       '/contato/?categoria=ensaios',
@@ -56,64 +68,92 @@ test.describe('Galeria por categoria', () => {
     expect(noReload).toBe(true);
   });
 
-  test('clicar em Todos volta a exibir todas as seções e limpa a query', async ({ page }) => {
+  test('clicar em Todos volta a exibir tudo e limpa a query', async ({ page }) => {
     await page.goto('/portfolio/?categoria=ensaios');
-    await expect(page.locator('[data-gallery-section="casamentos"]')).toBeHidden();
 
-    await page.getByRole('link', { name: 'Todos' }).click();
+    await page.locator('[data-category-link="todos"]').click();
 
     await expect(page).toHaveURL(/\/portfolio\/$/);
-    for (const slug of SLUGS) {
-      await expect(page.locator(`[data-gallery-section="${slug}"]`)).toBeVisible();
+    const cards = page.locator('[data-gallery-grid] [data-photo-card]');
+    for (const card of await cards.all()) {
+      await expect(card).toBeVisible();
     }
     await expect(page.locator('[data-category-link="todos"]')).toHaveAttribute(
       'aria-current',
       'page',
     );
+    await expect(page.locator('[data-gallery-empty]')).toBeHidden();
   });
 
   test('link direto abre a categoria pedida', async ({ page }) => {
     await page.goto('/portfolio/?categoria=ensaios');
 
-    await expect(page.locator('[data-gallery-section="ensaios"]')).toBeVisible();
     await expect(page.locator('[data-category-link="ensaios"]')).toHaveAttribute(
       'aria-current',
       'page',
     );
+    const cards = page.locator('[data-photo-category="ensaios"]');
+    expect(await cards.count()).toBeGreaterThan(0);
+    for (const card of await cards.all()) {
+      await expect(card).toBeVisible();
+    }
   });
 
   test('slug inválido cai em Todos', async ({ page }) => {
     await page.goto('/portfolio/?categoria=nao-existe');
 
-    for (const slug of SLUGS) {
-      await expect(page.locator(`[data-gallery-section="${slug}"]`)).toBeVisible();
-    }
+    await expect(page.locator('[data-category-link="todos"]')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    await expect(page.locator('[data-gallery-grid] [data-photo-card]').first()).toBeVisible();
+  });
+
+  test('botão voltar restaura a visão anterior', async ({ page }) => {
+    await page.goto('/portfolio/');
+    await page.getByRole('link', { name: 'Ensaios' }).click();
+    await expect(page.locator('[data-category-link="ensaios"]')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(/\/portfolio\/$/);
     await expect(page.locator('[data-category-link="todos"]')).toHaveAttribute(
       'aria-current',
       'page',
     );
   });
 
-  test('botão voltar restaura a visão anterior', async ({ page }) => {
-    await page.goto('/portfolio/');
-    await page.getByRole('link', { name: 'Ensaios' }).click();
-    await expect(page.locator('[data-gallery-section="casamentos"]')).toBeHidden();
-
-    await page.goBack();
-
-    await expect(page).toHaveURL(/\/portfolio\/$/);
-    for (const slug of SLUGS) {
-      await expect(page.locator(`[data-gallery-section="${slug}"]`)).toBeVisible();
-    }
-  });
-
   test('categoria sem fotos mostra estado vazio', async ({ page }) => {
     await page.goto('/portfolio/?categoria=newborn');
 
-    await expect(page.locator('[data-gallery-section="newborn"]')).toBeVisible();
-    await expect(
-      page.locator('[data-gallery-section="newborn"] .empty-state'),
-    ).toBeVisible();
+    await expect(page.locator('[data-gallery-empty]')).toBeVisible();
+    await expect(page.locator('[data-gallery-empty]')).toContainText(
+      'Em breve novas fotos nesta categoria.',
+    );
+    await expect(page.locator('[data-category-link="newborn"]')).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  test('a grade tem 2, 4 e 6 colunas', async ({ page }) => {
+    const expected = [
+      { width: 360, columns: '2' },
+      { width: 768, columns: '4' },
+      { width: 1280, columns: '6' },
+    ];
+
+    for (const item of expected) {
+      await page.setViewportSize({ width: item.width, height: 900 });
+      await page.goto('/portfolio/');
+      const columns = await page
+        .locator('[data-gallery-grid]')
+        .evaluate((element) => getComputedStyle(element).columnCount);
+      expect(columns, `largura ${item.width}px`).toBe(item.columns);
+    }
   });
 
   test('não cria rolagem horizontal em 360, 640, 768 e 1280 px', async ({ page }) => {
@@ -130,7 +170,7 @@ test.describe('Galeria por categoria', () => {
     }
   });
 
-  test('funciona sem JavaScript exibindo todas as categorias', async ({ browser }) => {
+  test('funciona sem JavaScript exibindo todos os cartões', async ({ browser }) => {
     const context = await browser.newContext({
       javaScriptEnabled: false,
       viewport: { width: 1280, height: 800 },
@@ -139,8 +179,10 @@ test.describe('Galeria por categoria', () => {
 
     await page.goto('/portfolio/?categoria=ensaios');
 
-    for (const slug of SLUGS) {
-      await expect(page.locator(`[data-gallery-section="${slug}"]`)).toBeVisible();
+    const cards = page.locator('[data-gallery-grid] [data-photo-card]');
+    expect(await cards.count()).toBeGreaterThan(5);
+    for (const card of await cards.all()) {
+      await expect(card).toBeVisible();
     }
 
     await expect(page.locator('[data-category-link="todos"]')).toHaveAttribute(

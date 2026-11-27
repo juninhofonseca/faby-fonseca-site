@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HomeCategoryCard from '../components/HomeCategoryCard.astro';
+import MasonryGrid from '../components/MasonryGrid.astro';
+import Lightbox from '../components/Lightbox.astro';
 import { getActiveCategories } from '../lib/categories';
-import { getPhotosByCategory } from '../lib/gallery';
+import { getGalleryItems, getPhotosByCategory, type GalleryItem } from '../lib/gallery';
 import { getHome, resolveFeaturedCategories } from '../lib/home';
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/contact';
 import { withBase } from '../lib/urls';
@@ -21,72 +21,27 @@ const {
 
 const categories = await getActiveCategories();
 const featured = resolveFeaturedCategories(categories, featuredCategories);
-const photosByCategory = getPhotosByCategory(featured);
+const featuredPhotos = getPhotosByCategory(featured);
+
+const heroItem: GalleryItem = {
+  photo: { image: heroImage, alt: heroAlt, title: heroTitle },
+  categorySlug: 'destaque',
+};
+
+const items = [heroItem, ...getGalleryItems(featured, featuredPhotos)];
 ---
 
 <BaseLayout
   title="Faby Fonseca Fotografia"
   description="Fotografia de casamentos, ensaios, família, newborn e eventos por Faby Fonseca. Histórias reais registradas com sensibilidade."
 >
-  <section class="home-hero" data-home-hero aria-labelledby="home-hero-title">
-    <div class="home-hero__content">
-      <h1 id="home-hero-title" class="home-hero__title">{heroTitle}</h1>
-      <p class="home-hero__lead">{heroText}</p>
-      <div class="home-hero__actions">
-        <a class="button" href={withBase('/portfolio/')} data-home-cta="portfolio">
-          Ver portfólio
-        </a>
-        <a
-          class="button button--secondary"
-          href={withBase('/contato/')}
-          data-home-cta="orcamento"
-        >
-          Solicitar orçamento
-        </a>
-      </div>
-    </div>
-
-    <figure class="home-hero__media" data-home-hero-media>
-      <Image
-        src={heroImage}
-        alt={heroAlt}
-        widths={[480, 800, 1200, 1600]}
-        sizes="(max-width: 899px) 100vw, 42vw"
-        loading="eager"
-        fetchpriority="high"
-        quality={82}
-      />
-    </figure>
-  </section>
-
-  <section class="home-section" data-home-categories aria-labelledby="home-categories-title">
-    <h2 id="home-categories-title">Categorias em destaque</h2>
-    <p class="home-section__intro">
-      Escolha o tipo de história que você quer conhecer primeiro.
-    </p>
-
-    <ul class="home-categories" role="list">
-      {
-        featured.map((category) => (
-          <HomeCategoryCard
-            category={category}
-            photo={photosByCategory[category.data.slug]?.[0]}
-          />
-        ))
-      }
-    </ul>
-  </section>
-
-  <section class="home-section home-about" data-home-about aria-labelledby="home-about-title">
-    <h2 id="home-about-title">{aboutTitle}</h2>
-    <p class="home-about__text">{aboutSummary}</p>
-    <p>
-      <a class="button button--secondary" href={withBase('/sobre/')} data-home-sobre-link>
-        Conhecer a Faby
-      </a>
-    </p>
-    <p class="home-instagram" data-home-instagram>
-      Acompanhe os bastidores no Instagram:{' '}
+  <section class="container home-intro" data-home-intro aria-labelledby="home-title">
+    <h1 id="home-title" data-home-title>{heroTitle}</h1>
+    <p class="home-intro__lead" data-home-lead>{heroText}</p>
+    <div class="home-links">
+      <a href={withBase('/portfolio/')} data-home-portfolio>Ver portfólio</a>
+      <a href={withBase('/sobre/')} data-home-about>Sobre a Faby</a>
+      <a href={withBase('/contato/')} data-home-budget>Solicitar orçamento</a>
       <a
         href={INSTAGRAM_URL}
         target="_blank"
@@ -95,14 +50,24 @@ const photosByCategory = getPhotosByCategory(featured);
       >
         @{INSTAGRAM_HANDLE}
       </a>
-    </p>
+    </div>
   </section>
 
-  <section class="home-cta" data-home-final aria-labelledby="home-cta-title">
-    <h2 id="home-cta-title">Vamos registrar a sua história?</h2>
-    <p>Conte o que você está planejando e receba um orçamento sem compromisso.</p>
-    <a class="button" href={withBase('/contato/')} data-home-cta="orcamento-final">
-      Solicitar orçamento
-    </a>
+  <MasonryGrid items={items} hook="home" />
+
+  <section
+    class="container home-about"
+    data-home-about-summary
+    aria-labelledby="home-about-title"
+  >
+    <h2 id="home-about-title">{aboutTitle}</h2>
+    <p class="home-about__text">{aboutSummary}</p>
+    <a href={withBase('/sobre/')} data-home-sobre-link>Conhecer a Faby</a>
   </section>
+
+  <Lightbox label="Fotos do portfólio" />
+
+  <script>
+    import '../scripts/lightbox.client';
+  </script>
 </BaseLayout>

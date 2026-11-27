@@ -1,7 +1,19 @@
+import type { ImageMetadata } from 'astro';
 import type { Category } from './categories';
 import { comparePhotoOrder } from './gallery-order.mjs';
 
 export type Photo = Category['data']['photos'][number];
+
+export interface PhotoView {
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+}
+
+export interface GalleryItem {
+  photo: PhotoView;
+  categorySlug: string;
+}
 
 /** Ordena por `order` e desempata por data de publicação e título. */
 export function comparePhotos(a: Photo, b: Photo): number {
@@ -22,6 +34,19 @@ export function getPhotosByCategory(
       category.data.slug,
       getPublishedPhotos(category),
     ]),
+  );
+}
+
+/** Itens planos para a grade, na ordem das categorias e das fotos. */
+export function getGalleryItems(
+  categories: Category[],
+  photosByCategory: Record<string, Photo[]>,
+): GalleryItem[] {
+  return categories.flatMap((category) =>
+    (photosByCategory[category.data.slug] ?? []).map((photo) => ({
+      photo,
+      categorySlug: category.data.slug,
+    })),
   );
 }
 

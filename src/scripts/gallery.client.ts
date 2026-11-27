@@ -1,13 +1,26 @@
 const links = Array.from(
   document.querySelectorAll<HTMLAnchorElement>('[data-category-link]'),
 );
-const sections = Array.from(
-  document.querySelectorAll<HTMLElement>('[data-gallery-section]'),
-);
+const items = Array.from(
+  document.querySelectorAll<HTMLElement>('[data-photo-item]'),
+).map((element) => {
+  const card = element.querySelector<HTMLAnchorElement>('[data-photo-card]');
+  return {
+    element,
+    category: card?.dataset.photoCategory ?? '',
+  };
+});
+const empty = document.querySelector<HTMLElement>('[data-gallery-empty]');
 const budgetCta =
   document.querySelector<HTMLAnchorElement>('[data-budget-cta]');
 const baseMeta = document.querySelector<HTMLMetaElement>('meta[name="app-base"]');
 const appBase = (baseMeta?.content ?? '/').replace(/\/$/, '');
+
+const knownSlugs = new Set(
+  links
+    .map((link) => link.dataset.categoryLink)
+    .filter((slug): slug is string => Boolean(slug && slug !== 'todos')),
+);
 
 function setActiveLink(slug: string): void {
   for (const link of links) {
@@ -31,45 +44,29 @@ function updateBudgetCta(slug: string): void {
       : `${appBase}/contato/?categoria=${slug}`;
 }
 
-function showAll(updateUrl = true): void {
-  for (const section of sections) {
-    section.hidden = false;
-  }
+function updateEmptyState(slug: string): void {
+  if (!empty) return;
 
-  setActiveLink('todos');
-  updateBudgetCta('todos');
-
-  if (updateUrl) {
-    const url = new URL(window.location.href);
-    url.searchParams.delete('categoria');
-    window.history.pushState({ categoria: 'todos' }, '', url);
-  }
-
-  document.dispatchEvent(
-    new CustomEvent('gallery:change', { detail: { slug: 'todos' } }),
-  );
+  const visible = items.some((item) => !item.element.hidden);
+  empty.hidden = slug === 'todos' || visible;
 }
 
-function activate(slug: string, updateUrl = true): void {
-  const target = sections.find(
-    (section) => section.dataset.gallerySection === slug,
-  );
-
-  if (!target) {
-    showAll(updateUrl);
-    return;
-  }
-
-  for (const section of sections) {
-    section.hidden = section !== target;
+function show(slug: string, updateUrl = true): void {
+  for (const item of items) {
+    item.element.hidden = slug !== 'todos' && item.category !== slug;
   }
 
   setActiveLink(slug);
   updateBudgetCta(slug);
+  updateEmptyState(slug);
 
   if (updateUrl) {
     const url = new URL(window.location.href);
-    url.searchParams.set('categoria', slug);
+    if (slug === 'todos') {
+      url.searchParams.delete('categoria');
+    } else {
+      url.searchParams.set('categoria', slug);
+    }
     window.history.pushState({ categoria: slug }, '', url);
   }
 
@@ -94,39 +91,20 @@ for (const link of links) {
     if (!slug) return;
 
     event.preventDefault();
-
-    if (slug === 'todos') {
-      showAll();
-    } else {
-      activate(slug);
-    }
+    show(slug);
   });
 }
 
 window.addEventListener('popstate', () => {
   const requested = new URL(window.location.href).searchParams.get('categoria');
-  const isValid =
-    requested &&
-    sections.some((section) => section.dataset.gallerySection === requested);
-
-  if (requested && isValid) {
-    activate(requested, false);
-  } else {
-    showAll(false);
-  }
+  show(requested && knownSlugs.has(requested) ? requested : 'todos', false);
 });
 
 const requestedOnLoad = new URL(window.location.href).searchParams.get(
   'categoria',
 );
-const initialIsValid =
-  requestedOnLoad &&
-  sections.some(
-    (section) => section.dataset.gallerySection === requestedOnLoad,
-  );
 
-if (requestedOnLoad && initialIsValid) {
-  activate(requestedOnLoad, false);
-} else {
-  showAll(false);
-}
+show(
+  requestedOnLoad && knownSlugs.has(requestedOnLoad) ? requestedOnLoad : 'todos',
+  false,
+);

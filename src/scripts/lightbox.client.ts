@@ -19,7 +19,7 @@ if (dialog) {
   function getVisibleCards(): HTMLAnchorElement[] {
     return Array.from(
       document.querySelectorAll<HTMLAnchorElement>(
-        '[data-gallery-section]:not([hidden]) [data-photo-card]',
+        '[data-photo-grid] li:not([hidden]) [data-photo-card]',
       ),
     );
   }

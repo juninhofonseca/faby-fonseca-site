@@ -4,8 +4,9 @@ import { withBase } from '../lib/urls';
 const currentPath = Astro.url.pathname;
 
 const navItems = [
-  { path: '/', label: 'Início', hook: 'inicio' },
+  { path: '/', label: 'Todos', hook: 'todos' },
   { path: '/portfolio/', label: 'Portfólio', hook: 'portfolio' },
+  { path: '/sobre/', label: 'Sobre', hook: 'sobre' },
   { path: '/contato/', label: 'Contato', hook: 'contato' },
 ] as const;
 
@@ -18,9 +19,12 @@ function isCurrent(path: string): boolean {
 
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
-    <a class="site-logo" href={withBase('/')} data-site-logo>
-      <span class="site-logo__name">Faby Fonseca</span>
-      <span class="site-logo__role">Fotografia</span>
+    <a class="site-wordmark" href={withBase('/')} data-site-logo>
+      Faby Fonseca
+    </a>
+
+    <a class="site-monogram" href={withBase('/')} aria-label="FF — Faby Fonseca, início">
+      FF
     </a>
 
     <nav class="site-nav" aria-label="Navegação principal">
@@ -38,11 +42,12 @@ function isCurrent(path: string): boolean {
             </li>
           ))
         }
+        <li>
+          <a href={withBase('/contato/')} data-header-cta>
+            Orçamento
+          </a>
+        </li>
       </ul>
     </nav>
-
-    <a class="button button--ghost" href={withBase('/contato/')} data-header-cta>
-      Solicitar orçamento
-    </a>
   </div>
 </header>

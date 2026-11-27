@@ -17,51 +17,51 @@ as rotas, o formulário LGPD e o Pages CMS permanecem.
 
 ## Fase 1: Setup visual
 
-- [ ] T001 Capturar a demonstração do tema DesignPhotographyPortfolio em 360, 768 e 1280 px e registrar a comparação inicial em `docs/validation.md`
-- [ ] T002 [P] Adicionar IBM Plex Mono (latin e latin-ext, WOFF2) em `public/fonts/` com a licença OFL; manter Inter já versionada e registrar versões e origem
-- [ ] T003 [P] Reescrever `src/styles/tokens.css` com a paleta neutra (`#FDFAF6`, `#333333`, `#5F5F5F`, `#E3DED6`, `#D97941` decorativo), as duas famílias sans/mono, o gap de grade e os alvos de toque
-- [ ] T004 Reescrever a base de `src/styles/global.css` sem hero editorial, sem cartões e sem modo escuro, com tipografia sans/mono, fundo neutro, foco visível e grade full-bleed
-- [ ] T005 Reescrever `src/components/SiteHeader.astro` com marca à esquerda, monograma central e navegação mono em caixa alta; CTA de orçamento como link discreto, sem botão grande
-- [ ] T006 Reescrever `src/components/SiteFooter.astro` com links mínimos em mono, WhatsApp, Instagram, e-mail, Sobre e Privacidade
-- [ ] T007 Atualizar `src/layouts/BaseLayout.astro` para `theme-color` `#FDFAF6`, preload de Inter e IBM Plex Mono, `@font-face`, canônico, Open Graph e `twitter:card`
-- [ ] T008 [P] Atualizar `scripts/generate-og.mjs` para a identidade neutra e gerar `public/og/default.jpg` (1200 × 630)
+- [x] T001 Capturar a demonstração do tema DesignPhotographyPortfolio em 360, 768 e 1280 px e registrar a comparação inicial em `docs/validation.md`
+- [x] T002 [P] Adicionar IBM Plex Mono (latin e latin-ext, WOFF2) em `public/fonts/` com a licença OFL; manter Inter já versionada e registrar versões e origem
+- [x] T003 [P] Reescrever `src/styles/tokens.css` com a paleta neutra (`#FDFAF6`, `#333333`, `#5F5F5F`, `#E3DED6`, `#D97941` decorativo), as duas famílias sans/mono, o gap de grade e os alvos de toque
+- [x] T004 Reescrever a base de `src/styles/global.css` sem hero editorial, sem cartões e sem modo escuro, com tipografia sans/mono, fundo neutro, foco visível e grade full-bleed
+- [x] T005 Reescrever `src/components/SiteHeader.astro` com marca à esquerda, monograma central e navegação mono em caixa alta; CTA de orçamento como link discreto, sem botão grande
+- [x] T006 Reescrever `src/components/SiteFooter.astro` com links mínimos em mono, WhatsApp, Instagram, e-mail, Sobre e Privacidade
+- [x] T007 Atualizar `src/layouts/BaseLayout.astro` para `theme-color` `#FDFAF6`, preload de Inter e IBM Plex Mono, `@font-face`, canônico, Open Graph e `twitter:card`
+- [x] T008 [P] Atualizar `scripts/generate-og.mjs` para a identidade neutra e gerar `public/og/default.jpg` (1200 × 630)
 
 ## Fase 2: Grade e galeria
 
-- [ ] T009 Criar `src/components/MasonryGrid.astro` para uma grade plana full-bleed em CSS columns (2/4/6), com gap de 4 px e `break-inside: avoid`
-- [ ] T010 Reescrever `src/components/PhotoCard.astro` para imagem sem cartão, sem cantos arredondados e sem legenda visível; manter `alt`, `data-photo-card`, `data-photo-category`, `data-full-src`, `data-alt` e `data-title`
-- [ ] T011 Reescrever `src/components/CategoryNav.astro` para “Todos” + cinco categorias em mono, com `aria-current` e alvo ≥ 44 px
-- [ ] T012 Reescrever `src/components/BudgetCta.astro` como link discreto de orçamento, atualizado conforme a categoria visível
-- [ ] T013 Reescrever `src/components/Lightbox.astro` com fundo escuro, controles mínimos, título/texto alternativo e foco preso
-- [ ] T014 Reescrever `src/scripts/gallery.client.ts` para filtrar cartões planos por `data-photo-category`, mostrar “Todos” por padrão, atualizar `?categoria=`, restaurar com `popstate` e exibir estado vazio
-- [ ] T015 Reescrever `src/scripts/lightbox.client.ts` para percorrer apenas os cartões visíveis, em ciclo, com `Esc` e retorno de foco
-- [ ] T016 Reescrever `src/pages/index.astro` como grade curada: abertura curta com `heroTitle`/`heroText`, `heroImage` como primeiro tile, fotos das três categorias em destaque e caminhos discretos para portfólio, Sobre e orçamento
-- [ ] T017 Reescrever `src/pages/portfolio.astro` como grade plana com todas as fotos publicadas, filtro de categorias e link de orçamento
-- [ ] T018 Remover `src/components/HomeCategoryCard.astro` e referências ao layout de cartões de categoria
+- [x] T009 Criar `src/components/MasonryGrid.astro` para uma grade plana full-bleed em CSS columns (2/4/6), com gap de 4 px e `break-inside: avoid`
+- [x] T010 Reescrever `src/components/PhotoCard.astro` para imagem sem cartão, sem cantos arredondados e sem legenda visível; manter `alt`, `data-photo-card`, `data-photo-category`, `data-full-src`, `data-alt` e `data-title`
+- [x] T011 Reescrever `src/components/CategoryNav.astro` para “Todos” + cinco categorias em mono, com `aria-current` e alvo ≥ 44 px
+- [x] T012 Reescrever `src/components/BudgetCta.astro` como link discreto de orçamento, atualizado conforme a categoria visível
+- [x] T013 Reescrever `src/components/Lightbox.astro` com fundo escuro, controles mínimos, título/texto alternativo e foco preso
+- [x] T014 Reescrever `src/scripts/gallery.client.ts` para filtrar cartões planos por `data-photo-category`, mostrar “Todos” por padrão, atualizar `?categoria=`, restaurar com `popstate` e exibir estado vazio
+- [x] T015 Reescrever `src/scripts/lightbox.client.ts` para percorrer apenas os cartões visíveis, em ciclo, com `Esc` e retorno de foco
+- [x] T016 Reescrever `src/pages/index.astro` como grade curada: abertura curta com `heroTitle`/`heroText`, `heroImage` como primeiro tile, fotos das três categorias em destaque e caminhos discretos para portfólio, Sobre e orçamento
+- [x] T017 Reescrever `src/pages/portfolio.astro` como grade plana com todas as fotos publicadas, filtro de categorias e link de orçamento
+- [x] T018 Remover `src/components/HomeCategoryCard.astro` e referências ao layout de cartões de categoria
 
 ## Fase 3: Páginas secundárias
 
-- [ ] T019 Atualizar `src/pages/sobre.astro` para a tipografia sans/mono, o mesmo fundo neutro e o retrato opcional, sem hero editorial
-- [ ] T020 Atualizar `src/pages/contato.astro` e `src/components/ContactForm.astro` para o visual neutro, mantendo campos, consentimento LGPD, estados e envio sem JavaScript
-- [ ] T021 Atualizar `src/pages/contato/enviado.astro` para o visual neutro e os caminhos de contato
-- [ ] T022 Atualizar `src/pages/privacidade.astro` para a tipografia neutra e a declaração explícita de ausência de analytics, cookies de medição e rastreadores
+- [x] T019 Atualizar `src/pages/sobre.astro` para a tipografia sans/mono, o mesmo fundo neutro e o retrato opcional, sem hero editorial
+- [x] T020 Atualizar `src/pages/contato.astro` e `src/components/ContactForm.astro` para o visual neutro, mantendo campos, consentimento LGPD, estados e envio sem JavaScript
+- [x] T021 Atualizar `src/pages/contato/enviado.astro` para o visual neutro e os caminhos de contato
+- [x] T022 Atualizar `src/pages/privacidade.astro` para a tipografia neutra e a declaração explícita de ausência de analytics, cookies de medição e rastreadores
 
 ## Fase 4: Testes e validação
 
-- [ ] T023 Atualizar `tests/content/identity.test.mjs` para a nova paleta, contraste AA, ausência de roxo e uso decorativo do laranja
-- [ ] T024 Criar/atualizar `tests/e2e/identity.spec.ts` para cabeçalho em três zonas, tipografia sans/mono, `theme-color`, ausência de hero, fontes locais e metadados por página
-- [ ] T025 Atualizar `tests/e2e/home.spec.ts` para a grade curada, ausência de cartões de categoria, abertura curta e caminhos de conversão
-- [ ] T026 Atualizar `tests/e2e/gallery.spec.ts` para a grade plana, “Todos”, filtro por categoria, URL, `popstate`, estado vazio e colunas 2/4/6
-- [ ] T027 Atualizar `tests/e2e/lightbox.spec.ts` para o escopo nos cartões visíveis, navegação em “Todos”, ciclo, `Esc` e retorno de foco
-- [ ] T028 Atualizar `tests/e2e/sobre.spec.ts` para a nova tipografia, metadados, links e sitemap
-- [ ] T029 Atualizar `tests/e2e/contact-cta.spec.ts` e `tests/e2e/contact-form.spec.ts` para o novo visual e os caminhos de orçamento
-- [ ] T030 Atualizar `tests/e2e/privacy.spec.ts` para a política e a declaração de ausência de rastreadores
-- [ ] T031 Atualizar `tests/a11y/home.spec.ts`, `portfolio.spec.ts`, `sobre.spec.ts`, `contact.spec.ts` e `privacy.spec.ts` para a nova interface
-- [ ] T032 Comparar manualmente home, portfólio e Sobre com a referência do tema em 360, 768 e 1280 px e registrar as capturas em `docs/validation.md`
-- [ ] T033 Rodar `npm run validate:content`, `npm run test:content`, `npm run check` e `npm run build`
-- [ ] T034 Rodar `npm run test:e2e` completo (desktop 1280, tablet 768, mobile 360, incluindo axe e envio sem JavaScript)
-- [ ] T035 Rodar `npm run test:lighthouse` e confirmar desempenho ≥ 90, acessibilidade 100, LCP < 3 s e CLS < 0,1
-- [ ] T036 Atualizar `docs/admin.md`, `README.md` e `docs/validation.md` com a nova identidade e o checklist visual
+- [x] T023 Atualizar `tests/content/identity.test.mjs` para a nova paleta, contraste AA, ausência de roxo e uso decorativo do laranja
+- [x] T024 Criar/atualizar `tests/e2e/identity.spec.ts` para cabeçalho em três zonas, tipografia sans/mono, `theme-color`, ausência de hero, fontes locais e metadados por página
+- [x] T025 Atualizar `tests/e2e/home.spec.ts` para a grade curada, ausência de cartões de categoria, abertura curta e caminhos de conversão
+- [x] T026 Atualizar `tests/e2e/gallery.spec.ts` para a grade plana, “Todos”, filtro por categoria, URL, `popstate`, estado vazio e colunas 2/4/6
+- [x] T027 Atualizar `tests/e2e/lightbox.spec.ts` para o escopo nos cartões visíveis, navegação em “Todos”, ciclo, `Esc` e retorno de foco
+- [x] T028 Atualizar `tests/e2e/sobre.spec.ts` para a nova tipografia, metadados, links e sitemap
+- [x] T029 Atualizar `tests/e2e/contact-cta.spec.ts` e `tests/e2e/contact-form.spec.ts` para o novo visual e os caminhos de orçamento
+- [x] T030 Atualizar `tests/e2e/privacy.spec.ts` para a política e a declaração de ausência de rastreadores
+- [x] T031 Atualizar `tests/a11y/home.spec.ts`, `portfolio.spec.ts`, `sobre.spec.ts`, `contact.spec.ts` e `privacy.spec.ts` para a nova interface
+- [x] T032 Comparar manualmente home, portfólio e Sobre com a referência do tema em 360, 768 e 1280 px e registrar as capturas em `docs/validation.md`
+- [x] T033 Rodar `npm run validate:content`, `npm run test:content`, `npm run check` e `npm run build`
+- [x] T034 Rodar `npm run test:e2e` completo (desktop 1280, tablet 768, mobile 360, incluindo axe e envio sem JavaScript)
+- [x] T035 Rodar `npm run test:lighthouse` e confirmar desempenho ≥ 90, acessibilidade 100, LCP < 3 s e CLS < 0,1
+- [x] T036 Atualizar `docs/admin.md`, `README.md` e `docs/validation.md` com a nova identidade e o checklist visual
 - [ ] T037 Fazer commit, push em `main`, acompanhar CI e Deploy
 - [ ] T038 Conferir no site publicado a grade 2/4/6, o cabeçalho, o hero ausente, o sitemap, o OG e a ausência de roxo/dark mode/analytics
 

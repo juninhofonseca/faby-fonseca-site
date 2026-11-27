@@ -1,35 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryNav from '../components/CategoryNav.astro';
-import GalleryGrid from '../components/GalleryGrid.astro';
+import MasonryGrid from '../components/MasonryGrid.astro';
 import BudgetCta from '../components/BudgetCta.astro';
 import Lightbox from '../components/Lightbox.astro';
 import { getActiveCategories, resolveCategorySlug } from '../lib/categories';
-import { getPhotosByCategory } from '../lib/gallery';
+import { getGalleryItems, getPhotosByCategory } from '../lib/gallery';
 
 const categories = await getActiveCategories();
 const requested = Astro.url.searchParams.get('categoria');
 const active = resolveCategorySlug(categories, requested);
 const photosByCategory = getPhotosByCategory(categories);
+const items = getGalleryItems(categories, photosByCategory);
 ---
 
 <BaseLayout
   title="Portfólio | Faby Fonseca Fotografia"
   description="Galeria de casamentos, ensaios, família, newborn e eventos por Faby Fonseca."
 >
-  <h1>Portfólio</h1>
-  <p class="page-intro">
-    Percorra as histórias por categoria. Se quiser, filtre pelo tipo de trabalho e solicite um
-    orçamento específico.
+  <div class="container">
+    <h1 class="page-heading">Portfólio</h1>
+    <CategoryNav categories={categories} activeSlug={active?.data.slug} />
+  </div>
+
+  <MasonryGrid items={items} hook="gallery" />
+
+  <p class="container empty-state" data-gallery-empty hidden>
+    Em breve novas fotos nesta categoria.
   </p>
 
-  <CategoryNav categories={categories} activeSlug={active?.data.slug} />
-  <GalleryGrid
-    categories={categories}
-    activeSlug={active?.data.slug}
-    photosByCategory={photosByCategory}
-  />
-  <BudgetCta category={active} />
+  <div class="container">
+    <BudgetCta category={active} />
+  </div>
 
   <Lightbox label="Fotos do portfólio" />
 

@@ -1,13 +1,15 @@
 ---
 import { Image, getImage } from 'astro:assets';
-import type { Photo } from '../lib/gallery';
+import type { PhotoView } from '../lib/gallery';
 
 interface Props {
-  photo: Photo;
+  photo: PhotoView;
+  category: string;
   index: number;
+  eager?: boolean;
 }
 
-const { photo, index } = Astro.props;
+const { photo, category, index, eager = false } = Astro.props;
 
 const large = await getImage({
   src: photo.image,
@@ -21,6 +23,7 @@ const large = await getImage({
   href={large.src}
   class="photo-card"
   data-photo-card
+  data-photo-category={category}
   data-index={index}
   data-full-src={large.src}
   data-alt={photo.alt}
@@ -30,9 +33,8 @@ const large = await getImage({
     src={photo.image}
     alt={photo.alt}
     widths={[480, 960, 1440]}
-    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-    loading="lazy"
-    class="photo-card__image"
+    sizes="(max-width: 767px) 50vw, (max-width: 1199px) 25vw, 16vw"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
   />
-  <span class="photo-card__caption">{photo.title}</span>
 </a>

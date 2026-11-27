@@ -1,24 +1,20 @@
 :root {
   color-scheme: light;
 
-  --color-bg: #f7f3ee;
-  --color-surface: #efe8de;
-  --color-text: #2b2622;
-  --color-muted: #6b615a;
-  --color-brand: #b5715a;
-  --color-accent: #8e5238;
-  --color-accent-hover: #733f2b;
-  --color-accent-contrast: #ffffff;
-  --color-border: #d9cfc3;
-  --color-border-strong: #8a7b6e;
-  --color-focus: #2b2622;
+  --color-bg: #fdfaf6;
+  --color-surface: #f5f0e8;
+  --color-text: #333333;
+  --color-muted: #5f5f5f;
+  --color-mark: #d97941;
+  --color-border: #e3ded6;
+  --color-focus: #333333;
   --color-danger: #8a2b24;
   --color-danger-soft: #fbedeb;
   --color-success: #2f5d3a;
   --color-success-soft: #edf5ef;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -29,8 +25,9 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  --radius: 0.25rem;
+  --radius: 0;
   --radius-pill: 999px;
-  --content-width: 76rem;
+  --content-width: 90rem;
   --target-min: 44px;
+  --grid-gap: 4px;
 }

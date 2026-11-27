@@ -1,0 +1,28 @@
+---
+import PhotoCard from './PhotoCard.astro';
+import type { GalleryItem } from '../lib/gallery';
+
+interface Props {
+  items: GalleryItem[];
+  hook: 'home' | 'gallery';
+}
+
+const { items, hook } = Astro.props;
+const gridAttributes =
+  hook === 'home' ? { 'data-home-grid': '' } : { 'data-gallery-grid': '' };
+---
+
+<ul class="masonry" data-photo-grid {...gridAttributes} role="list">
+  {
+    items.map((item, index) => (
+      <li data-photo-item>
+        <PhotoCard
+          photo={item.photo}
+          category={item.categorySlug}
+          index={index}
+          eager={hook === 'home' && index === 0}
+        />
+      </li>
+    ))
+  }
+</ul>

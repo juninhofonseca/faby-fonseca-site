@@ -1,12 +1,10 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Visualização ampliada', () => {
-  test('abre a foto correta e navega em ciclo', async ({ page }) => {
+  test('abre a foto correta e navega em ciclo em uma categoria', async ({ page }) => {
     await page.goto('/portfolio/?categoria=casamentos');
 
-    const cards = page.locator(
-      '[data-gallery-section="casamentos"] [data-photo-card]',
-    );
+    const cards = page.locator('[data-photo-category="casamentos"]');
     await expect(cards).toHaveCount(3);
 
     const fullSource = await cards.nth(1).getAttribute('data-full-src');
@@ -18,33 +16,22 @@ test.describe('Visualização ampliada', () => {
       'src',
       fullSource ?? '',
     );
-    await expect(page.locator('[data-lightbox-position]')).toHaveText(
-      'Foto 2 de 3',
-    );
+    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 2 de 3');
 
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText(
-      'Foto 3 de 3',
-    );
+    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 3 de 3');
 
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText(
-      'Foto 1 de 3',
-    );
+    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 1 de 3');
 
     await page.keyboard.press('ArrowLeft');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText(
-      'Foto 3 de 3',
-    );
+    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 3 de 3');
   });
 
   test('fecha com Esc e devolve o foco ao card', async ({ page }) => {
     await page.goto('/portfolio/?categoria=casamentos');
 
-    const card = page.locator(
-      '[data-gallery-section="casamentos"] [data-photo-card]',
-    ).first();
-
+    const card = page.locator('[data-photo-category="casamentos"]').first();
     await card.focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('[data-lightbox]')).toBeVisible();
@@ -57,12 +44,9 @@ test.describe('Visualização ampliada', () => {
   test('fecha pelo botão', async ({ page }) => {
     await page.goto('/portfolio/?categoria=casamentos');
 
-    await page
-      .locator('[data-gallery-section="casamentos"] [data-photo-card]')
-      .first()
-      .click();
-
+    await page.locator('[data-photo-category="casamentos"]').first().click();
     await expect(page.locator('[data-lightbox]')).toBeVisible();
+
     await page.locator('[data-lightbox-close]').click();
     await expect(page.locator('[data-lightbox]')).toBeHidden();
   });
@@ -70,11 +54,7 @@ test.describe('Visualização ampliada', () => {
   test('mantém o foco dentro do diálogo ao navegar por Tab', async ({ page }) => {
     await page.goto('/portfolio/?categoria=casamentos');
 
-    await page
-      .locator('[data-gallery-section="casamentos"] [data-photo-card]')
-      .first()
-      .click();
-
+    await page.locator('[data-photo-category="casamentos"]').first().click();
     await expect(page.locator('[data-lightbox]')).toBeVisible();
 
     for (let index = 0; index < 10; index += 1) {
@@ -89,14 +69,14 @@ test.describe('Visualização ampliada', () => {
     expect(focusInside).toBe(true);
   });
 
-  test('em Todos percorre as fotos de todas as categorias visíveis', async ({ page }) => {
+  test('em Todos percorre todas as fotos visíveis', async ({ page }) => {
     await page.goto('/portfolio/');
 
     const cards = page.locator(
-      '[data-gallery-section]:not([hidden]) [data-photo-card]',
+      '[data-photo-grid] li:not([hidden]) [data-photo-card]',
     );
     const total = await cards.count();
-    expect(total).toBeGreaterThan(3);
+    expect(total).toBeGreaterThan(4);
 
     await cards.first().click();
     await expect(page.locator('[data-lightbox-position]')).toHaveText(
@@ -123,9 +103,7 @@ test.describe('Visualização ampliada', () => {
   test('com filtro percorre apenas as fotos da categoria visível', async ({ page }) => {
     await page.goto('/portfolio/?categoria=ensaios');
 
-    const cards = page.locator(
-      '[data-gallery-section="ensaios"] [data-photo-card]',
-    );
+    const cards = page.locator('[data-photo-category="ensaios"]');
     const total = await cards.count();
     expect(total).toBeGreaterThan(1);
 
@@ -143,5 +121,22 @@ test.describe('Visualização ampliada', () => {
     await expect(page.locator('[data-lightbox-position]')).toHaveText(
       `Foto 3 de ${total}`,
     );
+  });
+
+  test('abre o lightbox a partir da grade da home', async ({ page }) => {
+    await page.goto('/');
+
+    const cards = page.locator('[data-home-grid] [data-photo-card]');
+    const total = await cards.count();
+    expect(total).toBeGreaterThan(1);
+
+    await cards.first().click();
+    await expect(page.locator('[data-lightbox]')).toBeVisible();
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 1 de ${total}`,
+    );
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-lightbox]')).toBeHidden();
   });
 });

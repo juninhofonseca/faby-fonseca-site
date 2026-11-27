@@ -9,21 +9,25 @@ const output = path.join(outputDir, 'default.jpg');
 
 await mkdir(outputDir, { recursive: true });
 
+const photo = await sharp(source)
+  .resize({ width: 520, height: 630, fit: 'cover', position: 'attention' })
+  .toBuffer();
+
 const overlay = Buffer.from(`
 <svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <rect width="1200" height="630" fill="rgba(43, 38, 34, 0.42)" />
-  <rect x="64" y="238" width="72" height="2" fill="#B5715A" />
-  <text x="64" y="210" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="600" fill="#F7F3EE">Faby Fonseca</text>
-  <text x="66" y="286" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="9" fill="#EFE8DE">FOTOGRAFIA</text>
-  <text x="66" y="350" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#F7F3EE">Histórias reais, registradas com sensibilidade</text>
+  <rect width="1200" height="630" fill="#FDFAF6" />
+  <circle cx="88" cy="170" r="26" fill="none" stroke="#D97941" stroke-width="1.5" />
+  <text x="88" y="176" text-anchor="middle" font-family="Courier New, monospace" font-size="14" letter-spacing="2" fill="#333333">FF</text>
+  <text x="64" y="280" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="600" fill="#333333">Faby Fonseca</text>
+  <text x="66" y="320" font-family="Courier New, monospace" font-size="16" letter-spacing="8" fill="#5F5F5F">FOTOGRAFIA</text>
+  <text x="64" y="410" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#333333">Histórias reais,</text>
+  <text x="64" y="446" font-family="Arial, Helvetica, sans-serif" font-size="27" fill="#333333">registradas com sensibilidade</text>
 </svg>
 `);
 
-await sharp(source)
-  .resize(1200, 630, { fit: 'cover', position: 'attention' })
-  .modulate({ brightness: 0.92 })
-  .composite([{ input: overlay, top: 0, left: 0 }])
-  .jpeg({ quality: 86, mozjpeg: true })
+await sharp(overlay)
+  .composite([{ input: photo, left: 680, top: 0 }])
+  .jpeg({ quality: 88, mozjpeg: true })
   .toFile(output);
 
 console.log(`Imagem de compartilhamento gerada em ${path.relative(root, output)}.`);

@@ -29,49 +29,51 @@ const whatsappHref = buildWhatsappHref();
   title="Contato | Faby Fonseca Fotografia"
   description="Solicite um orçamento para casamentos, ensaios, família, newborn ou eventos."
 >
-  <h1>Contato</h1>
-  <p class="page-intro">
-    Conte o que você procura e receba um orçamento personalizado. A categoria escolhida no
-    portfólio já vem selecionada aqui e pode ser alterada.
-  </p>
+  <div class="container">
+    <h1 class="page-heading">Contato</h1>
+    <p class="page-intro">
+      Conte o que você procura e receba um orçamento personalizado. A categoria escolhida no
+      portfólio já vem selecionada aqui e pode ser alterada.
+    </p>
 
-  <section class="contact-channels" aria-labelledby="canais-contato">
-    <h2 id="canais-contato">Fale com a Faby</h2>
-    <ul role="list">
-      <li>
-        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-contact-whatsapp>
-          WhatsApp: mensagem já preenchida
-        </a>
-      </li>
-      <li>
-        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-contact-instagram>
-          Instagram: @{INSTAGRAM_HANDLE}
-        </a>
-      </li>
-      <li>
-        <a href={emailHref} data-contact-email>{CONTACT_EMAIL}</a>
-      </li>
-    </ul>
-  </section>
+    <section class="contact-channels" aria-labelledby="canais-contato">
+      <h2 id="canais-contato">Fale com a Faby</h2>
+      <ul role="list">
+        <li>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-contact-whatsapp>
+            WhatsApp: mensagem já preenchida
+          </a>
+        </li>
+        <li>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" data-contact-instagram>
+            Instagram: @{INSTAGRAM_HANDLE}
+          </a>
+        </li>
+        <li>
+          <a href={emailHref} data-contact-email>{CONTACT_EMAIL}</a>
+        </li>
+      </ul>
+    </section>
 
-  {
-    formConfigured ? (
-      <ContactForm
-        categories={categories}
-        accessKey={accessKey}
-        redirectUrl={redirectUrl}
-        source="direto"
-      />
-    ) : (
-      <section class="contact-direct" data-direct-contact aria-labelledby="contato-direto">
-        <h2 id="contato-direto">Pedido de orçamento</h2>
-        <p>
-          Para pedir um orçamento, envie um e-mail ou fale pelo WhatsApp. A resposta chega em até
-          2 dias úteis.
-        </p>
-      </section>
-    )
-  }
+    {
+      formConfigured ? (
+        <ContactForm
+          categories={categories}
+          accessKey={accessKey}
+          redirectUrl={redirectUrl}
+          source="direto"
+        />
+      ) : (
+        <section class="contact-direct" data-direct-contact aria-labelledby="contato-direto">
+          <h2 id="contato-direto">Pedido de orçamento</h2>
+          <p>
+            Para pedir um orçamento, envie um e-mail ou fale pelo WhatsApp. A resposta chega em até
+            2 dias úteis.
+          </p>
+        </section>
+      )
+    }
+  </div>
 
   <script>
     import '../scripts/contact.client';

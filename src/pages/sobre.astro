@@ -24,7 +24,7 @@ const updatedLabel = updatedAt
   description="Conheça Faby Fonseca e sua forma de fotografar histórias."
   ogType="article"
 >
-  <article class="about-page" data-about-page>
+  <article class="container about-page" data-about-page>
     <h1>{title}</h1>
     <p class="page-intro">{intro}</p>
 
@@ -53,10 +53,10 @@ const updatedLabel = updatedAt
     }
 
     <div class="about-page__actions">
-      <a class="button" href={withBase('/portfolio/')} data-about-cta="portfolio">
+      <a href={withBase('/portfolio/')} data-about-cta="portfolio">
         Ver o portfólio
       </a>
-      <a class="button button--secondary" href={withBase('/contato/')} data-about-cta="orcamento">
+      <a href={withBase('/contato/')} data-about-cta="orcamento">
         Solicitar orçamento
       </a>
     </div>

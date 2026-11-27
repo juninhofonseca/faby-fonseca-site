@@ -611,3 +611,64 @@ A variante de grade acima de 300 KB é coberta por `tests/content/invariants.tes
 1. **Execução no Pages CMS real (T058)** — publicar uma foto de teste, editar descrição, home e o
    corpo da Sobre, conferir o deploy, tentar publicar foto sem `alt` e reverter a foto de teste.
 2. **Domínio próprio** — dívida aceita; a migração é feita por `SITE_URL`/`SITE_BASE`.
+
+---
+
+# Validação — Reformulação visual do tema (005, revisão 2026-11-27)
+
+**Feature**: `005-tema-identidade` | **Data**: 2026-11-27
+**Ambiente**: Windows 11, Node.js v24.19.0, Astro 7.4.2, Chromium (Playwright)
+
+Resultados da implementação da nova identidade do tema DesignPhotographyPortfolio.
+
+## Resumo
+
+| Verificação | Comando | Resultado |
+|---|---|---|
+| Conteúdo | `npm run validate:content` | ✅ 5 categorias, 10 fotos, home e Sobre |
+| Regras de conteúdo e identidade | `npm run test:content` | ✅ 28/28 |
+| Tipos e Astro | `npm run check` | ✅ 0 erros, 0 avisos, 0 dicas (51 arquivos) |
+| Build + orçamento de imagens | `npm run build` | ✅ 6 páginas; 22 variantes de grade ≤ 300 KB |
+| E2E + acessibilidade | `npm run test:e2e` | ✅ 219/219 (desktop, tablet e mobile) |
+| Lighthouse CI | `npm run test:lighthouse` | ✅ 5 rotas aprovadas |
+
+## Resultados do Lighthouse
+
+| Rota | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 99 | 100 | 96 | 100 | 2,1 s | 0 | 0 ms |
+| `/portfolio/` | 99 | 100 | 93 | 100 | 2,0 s | 0 | 0 ms |
+| `/contato/` | 100 | 100 | 96 | 100 | 1,5 s | 0 | 0 ms |
+| `/sobre/` | 100 | 100 | 96 | 100 | 1,4 s | 0 | 0 ms |
+| `/privacidade/` | 100 | 100 | 96 | 100 | 1,4 s | 0 | 0 ms |
+
+## Identidade visual
+
+- Fundo `#FDFAF6`, texto `#333333`, apoio `#5F5F5F`; laranja `#D97941` apenas no monograma e em
+  detalhes decorativos.
+- Inter no texto corrido e IBM Plex Mono na navegação/rótulos, ambas auto-hospedadas.
+- Cabeçalho em três zonas: marca à esquerda, monograma “FF” no centro e navegação à direita.
+- Sem hero, sem cartões de categoria e sem botão promocional grande.
+- Grade full-bleed em 2/4/6 colunas, gap de 4 px, sem cartões, cantos arredondados ou legendas
+  visíveis.
+- Lightbox acessível com título, texto alternativo, foco preso e retorno ao cartão.
+- Nenhuma cor roxa; nenhum `prefers-color-scheme`; nenhum script de analytics.
+
+**Evidência**: capturas em 360, 768 e 1280 px de `/`, `/portfolio/` e `/sobre/`; testes
+`identity.spec.ts`, `home.spec.ts`, `gallery.spec.ts` e `lightbox.spec.ts`.
+
+## Conteúdo
+
+- A categoria Ensaios tem 6 fotos publicadas, incluindo as quatro guitarras adicionadas em
+  2026-11-27.
+- A validação continua exigindo exatamente cinco categorias, `alt`, imagem existente, original
+  ≤ 10 MB e variante de grade ≤ 300 KB.
+
+**Resultado**: ✅ aprovado.
+
+## Pendências desta revisão
+
+1. **Publicação** — commit, push, CI/Deploy e conferência no site publicado (T037/T038).
+2. **Edição no Pages CMS real** — a configuração foi mantida, mas a rodada manual de publicação de
+   foto/página no painel não foi repetida nesta revisão.
+3. **Domínio próprio** — dívida aceita; migração por `SITE_URL`/`SITE_BASE`.
