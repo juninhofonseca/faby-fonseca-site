@@ -1,164 +1,175 @@
-# Especificação da Funcionalidade: Identidade Visual e Portfólio Centrado na Galeria
+# Especificação da Funcionalidade: Adoção do tema DesignPhotographyPortfolio com identidade visual
 
 **Feature Branch**: `005-tema-identidade`
 
 **Created**: 2026-10-25
 
-**Status**: Planejada
+**Reescrita**: 2026-11-27
 
-**Input**: Descrição do usuário: "Reconstruir o site da Faby Fonseca Fotografia usando o tema
-DesignPhotographyPortfolio, personalizado com a identidade visual da marca. O texto atual é
-mantido. A galeria deve ser o centro da experiência. Remover comentários, seletor de idioma, modo
-escuro e conteúdo de demonstração. Paleta quente com destaque terracota, títulos em serifa e texto
-em sans-serif. Logo em texto, menu Início/Portfólio/Contato e botão de orçamento. Categorias em
-pastas com descrição e fotos. Páginas Início, Portfólio, Contato, Sobre e Política de Privacidade.
-Foto real no hero. Nenhuma imagem sem alt, lazy loading e 300 KB por imagem na galeria. WhatsApp,
-Instagram e e-mail da Faby. Sem analytics."
+**Status**: Especificação reescrita para revisão
+
+**Input**: O design entregue na primeira versão da feature 005 não corresponde à identidade visual
+proposta. A referência correta é o tema **DesignPhotographyPortfolio** em sua demonstração oficial:
+fundo quase branco, navegação monoemática, grade fotográfica densa e quase nenhum texto de abertura.
+A nova versão deve recriar essa linguagem visual em Astro + CSS, preservando conteúdo, rotas,
+contato, SEO, acessibilidade e LGPD.
 
 ## Contexto
 
-O site atual está publicado e funcional, mas a identidade visual é provisória
-(`TODO(BRAND_IDENTITY)`) e a home tem peso editorial maior do que fotográfico. A Faby quer um site
-com aparência de estúdio fotográfico: a fotografia ocupa o centro, a tipografia é elegante e a
-paleta é quente, sem perder o conteúdo, os caminhos de contato e a possibilidade de editar tudo pelo
-painel.
+A primeira entrega da feature 005 criou uma identidade editorial quente — fundo bege, títulos em
+Cormorant Garamond, hero grande e galeria em três colunas. Essa direção não é a identidade do tema
+**DesignPhotographyPortfolio**, cuja linguagem é:
 
-O visual é inspirado no tema **DesignPhotographyPortfolio**. Como o repositório do tema não publica
-licença, a entrega **recria** a linguagem visual no stack atual, sem copiar código do tema e sem
-adicionar um framework de UI. O objetivo é o resultado visual e a experiência de galeria, não a
-adoção do código de terceiros.
+- fundo quase branco e interface neutra;
+- tipografia sans/mono, sem serifada editorial;
+- cabeçalho em três zonas, com navegação curta em caixa alta;
+- grade de imagens full-bleed, densa, em 2/4/6 colunas;
+- ausência de hero ou de blocos promocionais grandes;
+- imagens sem cartões, sem cantos arredondados e com legendas apenas no lightbox;
+- microinterações discretas, sem depender de animação para compreender o conteúdo.
+
+Esta especificação substitui a direção visual anterior da feature 005. O conteúdo editorial, as URLs
+e os caminhos de contato permanecem; a composição visual, os tokens e a estrutura da home/portfólio
+mudam.
+
+## Decisões de Clarificação
+
+- **Referência visual**: demonstração oficial do tema DesignPhotographyPortfolio.
+- **Escopo da refação**: reescrever a feature 005 no lugar de criar uma feature nova.
+- **Tipografia**: sans/mono, como no tema; não usar a serifada editorial anterior.
+- **Home e portfólio**: grade imersiva sem hero, com 2/4/6 colunas.
+- **Preservar**: conteúdo e rotas atuais; WhatsApp, Instagram, e-mail e formulário LGPD; SEO,
+  sitemap e Open Graph; WCAG AA, mobile first e desempenho.
+- **Manter removidos**: dark mode, i18n, comentários e analytics.
+- **Sem framework de UI**: recriar o visual apenas com Astro, HTML e CSS; sem React, Tailwind ou
+  HeroUI e sem copiar código do tema.
 
 ## Cenários de Usuário e Testes *(obrigatório)*
 
-### História de Usuário 1 - Reconhecer um estúdio fotográfico pela aparência (Prioridade: P1)
+### História de Usuário 1 - Reconhecer a identidade do tema (Prioridade: P1)
 
-Um visitante abre o site e, antes de ler qualquer texto, percebe que se trata de fotografia: fundo
-quente, tipografia editorial, fotografias grandes e nenhuma cor destoante. A identidade transmite o
-mesmo cuidado que a Faby coloca no trabalho.
+O visitante abre o site e reconhece imediatamente a linguagem do tema: fundo quase branco, interface
+discreta, navegação monoemática e a fotografia ocupando a tela. A marca aparece, mas não compete com
+as imagens.
 
-**Por que esta prioridade**: a primeira impressão define se o visitante confia no trabalho. A
-identidade provisória atual não comunica o posicionamento da marca.
+**Por que esta prioridade**: a versão anterior não foi aceita justamente porque a primeira impressão
+não correspondia à referência visual.
 
-**Teste independente**: abrir `/`, `/portfolio/`, `/contato/` e `/privacidade/` em 360 px, 768 px e
-1280 px, conferir a paleta, as duas famílias tipográficas, o contraste e a ausência de roxo. A página
-`/sobre/` é validada na US4, quando passa a existir.
+**Teste independente**: comparar lado a lado, em 360, 768 e 1280 px, a home, o portfólio e a página
+Sobre com a demonstração do tema; conferir cabeçalho, tipografia, paleta, densidade da grade e
+ausência de hero.
 
 **Cenários de aceite**:
 
-1. **Dado** que o visitante abre qualquer página, **quando** ela carrega, **então** vê o fundo
-   `#F7F3EE`, o texto `#2B2622`, os textos de apoio `#6B615A`, o destaque de marca `#B5715A` em
-   detalhes e o destaque acessível `#8E5238` em links e botões, aplicados de forma consistente.
-2. **Dado** que o visitante percorre o site, **quando** compara as páginas, **então** encontra no
-   máximo duas famílias de fontes: uma serifada nos títulos e uma sans-serif no texto corrido.
-3. **Dado** que o visitante usa qualquer página, **quando** observa botões, links e cabeçalho,
-   **então** não encontra nenhuma cor roxa da identidade padrão do tema.
-4. **Dado** que o visitante tem baixa visão, **quando** lê textos, botões e legendas, **então** todo
-   texto atinge contraste mínimo WCAG AA.
-5. **Dado** que o visitante abre o site em um celular de 360 px, **quando** percorre as páginas,
-   **então** o layout se adapta sem rolagem horizontal e com alvos de toque de pelo menos 44 × 44 px.
+1. **Dado** que o visitante abre qualquer página, **quando** ela carrega, **então** vê fundo
+   `#FDFAF6`, texto `#333333`, textos de apoio em tom neutro acessível e nenhuma cor roxa.
+2. **Dado** que o visitante compara o site com a referência, **quando** observa o cabeçalho,
+   **então** encontra a marca à esquerda, um monograma central e a navegação curta à direita, em
+   sans/mono e caixa alta, sem botão grande de orçamento.
+3. **Dado** que o visitante percorre a home e o portfólio, **quando** a grade carrega, **então** vê
+   imagens full-bleed em 2, 4 e 6 colunas, sem cartões, sem cantos arredondados e com espaçamento
+   mínimo.
+4. **Dado** que o visitante lê títulos e textos, **quando** compara com a versão anterior, **então**
+   não encontra hero grande nem títulos serifados de abertura; a tipografia é sans/mono.
+5. **Dado** que o visitante usa teclado ou leitor de tela, **quando** percorre a interface,
+   **então** todos os controles continuam operáveis, com foco visível e contraste AA.
 
 ---
 
 ### História de Usuário 2 - Explorar as fotos como protagonistas (Prioridade: P1)
 
-O visitante quer ver o trabalho da Faby. A página de portfólio organiza as fotos em um mosaico
-contínuo, agrupado por categoria, com uma descrição curta de cada uma. Ele filtra a categoria que
-lhe interessa e amplia uma foto sem perder o contexto.
+O visitante quer ver o trabalho da Faby. A home e o portfólio apresentam uma grade contínua, densa e
+imersiva, com filtro por categoria e lightbox acessível. Não há blocos promocionais competindo com as
+fotos.
 
-**Por que esta prioridade**: a galeria é o produto do site. Se ela não for o centro da experiência,
-o site falha no objetivo comercial.
+**Por que esta prioridade**: a galeria é o produto do site e a referência visual é centrada na
+fotografia.
 
-**Teste independente**: abrir `/portfolio/`, percorrer as cinco categorias, filtrar por uma
-categoria, ampliar uma foto, navegar entre fotos e voltar ao ponto de origem usando apenas teclado.
+**Teste independente**: abrir a home e o portfólio, percorrer as categorias, filtrar, ampliar uma foto,
+navegar entre fotos e voltar ao ponto de origem usando apenas teclado.
 
 **Cenários de aceite**:
 
-1. **Dado** que o visitante abre o portfólio, **quando** a página carrega, **então** vê as fotos em
-   mosaico, agrupadas por categoria, com o nome e a descrição curta de cada categoria.
-2. **Dado** que o visitante escolhe "Casamentos", **quando** aciona o filtro, **então** vê apenas as
-   fotos daquela categoria e o endereço da página reflete a escolha.
-3. **Dado** que o visitante abre uma foto, **quando** a visualiza ampliada, **então** consegue
+1. **Dado** que o visitante abre a home, **quando** a página carrega, **então** vê uma grade de fotos
+   em mosaico, sem hero e sem bloco de boas-vindas extenso.
+2. **Dado** que o visitante abre o portfólio, **quando** a página carrega, **então** vê “Todos” como
+   padrão e as cinco categorias disponíveis para filtro.
+3. **Dado** que o visitante escolhe uma categoria, **quando** aciona o filtro, **então** vê apenas as
+   fotos daquela categoria e o endereço reflete a escolha.
+4. **Dado** que o visitante abre uma foto, **quando** a visualiza ampliada, **então** consegue
    avançar, voltar e fechar pelo teclado, e o foco retorna à foto de origem.
-4. **Dado** que uma categoria ainda não tem fotos, **quando** o visitante a seleciona, **então** vê
-   uma mensagem clara, sem área vazia quebrada.
-5. **Dado** que o visitante usa leitor de tela, **quando** percorre a galeria, **então** toda foto
-   tem texto alternativo descritivo e a ordem de leitura acompanha a ordem visual.
+5. **Dado** que o visitante usa leitor de tela, **quando** percorre a grade, **então** toda foto tem
+   texto alternativo descritivo e a ordem de leitura acompanha o DOM.
+6. **Dado** que o visitante usa 360 px, **quando** percorre a grade, **então** ela aparece em duas
+   colunas, sem rolagem horizontal.
 
 ---
 
 ### História de Usuário 3 - Encontrar o caminho para contratar (Prioridade: P2)
 
-O visitante entende quem é a Faby, conhece as categorias em destaque na home e chega ao contato
-com um clique: WhatsApp com mensagem pronta, Instagram ou e-mail. O cabeçalho mantém um botão
-discreto de orçamento em todas as páginas.
+O visitante entende quem é a Faby, vê o trabalho e chega ao contato. O caminho existe, mas é discreto
+e integrado à navegação, sem um botão promocional grande no cabeçalho.
 
-**Por que esta prioridade**: a identidade e a galeria só geram negócio se o próximo passo for
-óbvio. O contato já existe; precisa continuar funcionando dentro do novo visual.
+**Por que esta prioridade**: a identidade minimalista não pode esconder o objetivo comercial.
 
-**Teste independente**: na home, acionar "Solicitar orçamento" no cabeçalho, os dois botões do hero,
-um cartão de categoria e os contatos do rodapé; confirmar os destinos e a mensagem pré-preenchida do
-WhatsApp.
+**Teste independente**: na home, acionar o link de orçamento do cabeçalho/rodapé, os contatos do
+rodapé e o formulário; confirmar destinos, mensagem pré-preenchida do WhatsApp e consentimento LGPD.
 
 **Cenários de aceite**:
 
-1. **Dado** que o visitante está em qualquer página, **quando** olha o cabeçalho, **então** encontra
-   o logo em texto "Faby Fonseca" com "Fotografia" abaixo, o menu Início, Portfólio e Contato e um
-   botão discreto "Solicitar orçamento".
+1. **Dado** que o visitante está em qualquer página, **quando** olha o cabeçalho, **então** encontra a
+   marca, a navegação Todos/Portfólio/Sobre/Contato e um caminho discreto para orçamento.
 2. **Dado** que o visitante aciona o WhatsApp, **quando** o aplicativo abre, **então** a mensagem já
    está preenchida com o pedido de orçamento.
 3. **Dado** que o visitante prefere Instagram, **quando** aciona o link, **então** chega ao perfil
    `@faby.fonseca.fotografia` em uma nova aba.
-4. **Dado** que o visitante quer explicar o evento com detalhes, **quando** abre `/contato/`,
-   **então** encontra o formulário atual, com consentimento LGPD, funcionando.
+4. **Dado** que o visitante quer explicar o evento, **quando** abre `/contato/`, **então** encontra o
+   formulário atual, com consentimento LGPD, funcionando no novo visual.
 
 ---
 
 ### História de Usuário 4 - Conhecer a Faby em uma página própria (Prioridade: P2)
 
-O visitante que se interessou pelo trabalho quer saber quem está por trás das fotos. A página Sobre
-apresenta o texto completo de apresentação que hoje aparece na home, com respiro e tipografia
-editorial, e leva ao portfólio ou ao orçamento. A home guarda apenas um resumo e o convite para
-conhecer a página.
+O visitante interessado quer saber quem está por trás das fotos. A página Sobre usa a mesma linguagem
+visual da grade, com tipografia sans/mono, respiro e caminhos para o portfólio e o orçamento.
 
-**Por que esta prioridade**: a confiança pessoal fecha contratos de fotografia. A apresentação
-condensada na home não dá espaço para isso.
+**Por que esta prioridade**: a confiança pessoal fecha contratos de fotografia, mas a página não pode
+voltar à linguagem editorial anterior.
 
-**Teste independente**: abrir `/sobre/` pela home e pelo rodapé, ler o texto, e seguir para o
-portfólio e para o orçamento.
+**Teste independente**: abrir `/sobre/` pela home e pelo rodapé, ler o texto e seguir para o portfólio
+e o orçamento.
 
 **Cenários de aceite**:
 
-1. **Dado** que o visitante está na home, **quando** termina de ler o resumo da apresentação,
-   **então** encontra o link "Conhecer a Faby" para `/sobre/`.
-2. **Dado** que o visitante abre `/sobre/`, **quando** lê a página, **então** encontra o texto
-   completo de apresentação do site atual, em português do Brasil, sem dados inventados.
+1. **Dado** que o visitante está na home, **quando** termina de percorrer a grade, **então** encontra
+   um caminho discreto para `/sobre/`.
+2. **Dado** que o visitante abre `/sobre/`, **quando** lê a página, **então** encontra o texto completo
+   de apresentação em português do Brasil, sem dados inventados.
 3. **Dado** que o visitante termina de ler, **quando** procura o próximo passo, **então** encontra
    links para o portfólio e para solicitar orçamento.
-4. **Dado** que o visitante acessa qualquer página, **quando** chega ao rodapé, **então** encontra o
-   link para Sobre e para a Política de Privacidade.
+4. **Dado** que o visitante usa qualquer página, **quando** chega ao rodapé, **então** encontra Sobre
+   e Política de Privacidade.
 
 ---
 
 ### História de Usuário 5 - Manter o site sem programar (Prioridade: P3)
 
-A Faby publica fotos, ajusta a descrição de uma categoria e edita os textos da home e da página
-Sobre pelo Pages CMS. A nova estrutura organiza cada categoria como uma pasta com a descrição e as
-fotos, para que publicar seja feito no lugar óbvio.
+A Faby publica fotos, ajusta descrições e edita os textos da home e da página Sobre pelo Pages CMS.
+A nova estrutura de conteúdo continua organizada por pasta de categoria.
 
-**Por que esta prioridade**: o site precisa envelhecer bem. Se cada foto exigir programação, a
-galeria fica desatualizada.
+**Por que esta prioridade**: a reformulação visual não pode quebrar a autonomia editorial.
 
-**Teste independente**: publicar uma foto em uma categoria, alterar a descrição curta e editar o
-texto da home no painel; conferir o resultado depois do deploy.
+**Teste independente**: publicar uma foto, alterar a descrição de uma categoria e editar os textos da
+home/Sobre no painel; conferir o resultado depois do deploy.
 
 **Cenários de aceite**:
 
 1. **Dado** que a Faby abre o painel, **quando** procura uma categoria, **então** encontra uma pasta
-   com a descrição curta e as fotos daquela categoria.
-2. **Dado** que a Faby publica uma foto nova, **quando** o deploy termina, **então** a foto aparece no
-   mosaico da categoria, com o texto alternativo informado.
-3. **Dado** que a Faby altera os textos da home ou da página Sobre, **quando** publica, **então** o
-   site exibe o novo texto sem alteração de código.
+   com a descrição e as fotos daquela categoria.
+2. **Dado** que a Faby publica uma foto nova, **quando** o deploy termina, **então** a foto aparece na
+   grade, com o texto alternativo informado.
+3. **Dado** que a Faby altera os textos da home ou da Sobre, **quando** publica, **então** o site
+   exibe o novo texto sem alteração de código.
 4. **Dado** que a Faby envia uma imagem sem texto alternativo, **quando** o deploy roda, **então**
    recebe uma mensagem clara e o site anterior continua no ar.
 
@@ -166,89 +177,63 @@ texto da home no painel; conferir o resultado depois do deploy.
 
 ### Casos Limite
 
-- **Foto real do hero não entregue**: a publicação fica bloqueada até a foto ser fornecida; o site
-  atual continua no ar, sem placeholder novo.
-- **Foto real em resolução ou formato inadequado**: a validação recusa a publicação com mensagem
-  clara sobre o arquivo e o limite, e a versão anterior continua publicada.
-- **Foto muito alta ou muito larga no mosaico**: a imagem se ajusta à coluna sem estourar a largura,
-  sem rolagem horizontal e sem corte do assunto principal.
-- **Categoria sem fotos**: aparece com nome, descrição e mensagem de "em breve", sem cartão vazio.
-- **Rede 4G lenta**: a primeira imagem recebe prioridade; as demais carregam sob demanda, e o texto
-  permanece legível antes das fotos.
-- **Fonte não carrega**: o texto usa a serifada ou a sans-serif de sistema equivalente, sem texto
-  invisível e sem deslocamento perceptível do layout.
-- **Contraste do destaque sobre o fundo**: o terracota `#B5715A` nunca é usado como texto pequeno; a
-  variação `#8E5238` garante AA nos dois fundos e em texto branco sobre o botão.
+- **Foto real do hero não existe mais como hero**: a foto aprovada passa a integrar a grade ou a
+  página Sobre; não há bloco hero separado.
+- **Foto muito alta ou muito larga**: a imagem se ajusta à coluna sem estourar a largura e sem
+  recorte do assunto principal.
+- **Categoria sem fotos**: aparece na grade com nome, descrição curta e mensagem “Em breve novas fotos
+  nesta categoria.”, sem cartão vazio.
+- **Rede 4G lenta**: as primeiras imagens visíveis recebem prioridade; as demais carregam sob
+  demanda, e o texto permanece legível antes das fotos.
+- **Fonte não carrega**: o texto usa sans/mono de sistema equivalente, sem texto invisível e sem
+  deslocamento perceptível do layout.
+- **Contraste do laranja de marca**: o laranja do monograma é decorativo e nunca é usado como texto
+  pequeno; links e botões usam tinta escura.
 - **Link antigo compartilhado**: endereços atuais continuam respondendo, incluindo
   `/portfolio/?categoria=<slug>`.
-- **Imagem de compartilhamento ausente**: usa-se a imagem padrão da marca; nenhum link compartilhado
-  fica sem imagem ou com imagem quebrada.
-- **JavaScript desabilitado**: galeria, categorias, textos e contatos continuam acessíveis.
+- **JavaScript desabilitado**: grade, categorias, textos e contatos continuam acessíveis.
 - **Zoom de 200% e tela de 360 px**: títulos, botões e legendas continuam legíveis e sem corte.
 - **Visitante com `prefers-reduced-motion`**: nenhuma transição ou animação é obrigatória.
-
-## Clarifications
-
-### Session 2026-10-25
-
-- Q: Como resolver o conflito entre o destaque `#B5715A` e o requisito de contraste AA? → A: Manter
-  `#B5715A` como cor de marca em detalhes, bordas e títulos grandes; links, botões e textos pequenos
-  usam a variação acessível `#8E5238` (5,57:1 no fundo e 6,15:1 com texto branco).
-- Q: A foto real do hero já existe? → A: Sim. A foto aprovada é
-  `content/home/images/hero-home.jpg` (4898 × 3266 px, colorida), exibida em recorte retrato 3:4 que
-  preserva o assunto. Uma referência anterior em preto e branco, de 640 × 960 px, serviu apenas de
-  enquadramento. O placeholder provisório não pode permanecer na versão publicada.
-- Q: O texto de apresentação aparece na home e em `/sobre/`; como evitar duplicação? → A: A home
-  mantém um resumo curto com link "Conhecer a Faby"; `/sobre/` recebe o texto completo.
-- Q: Como o filtro deve se comportar no mosaico contínuo do portfólio? → A: O filtro exibe apenas a
-  categoria escolhida e esconde as demais, mantendo `?categoria=<slug>` e o botão voltar.
-- Q: Qual par tipográfico devemos fixar? → A: Cormorant Garamond nos títulos e Inter no texto
-  corrido.
 
 ## Requisitos *(obrigatório)*
 
 ### Requisitos Funcionais
 
-- **FR-001**: Todas as páginas devem usar a paleta aprovada — fundo `#F7F3EE`, fundo alternativo
-  `#EFE8DE`, texto `#2B2622`, texto secundário `#6B615A`, destaque de marca `#B5715A` e destaque
-  acessível `#8E5238` — sem nenhuma cor roxa da identidade padrão do tema. `#B5715A` fica restrito a
-  detalhes, bordas e títulos grandes; links, botões e textos pequenos usam `#8E5238`. A meta tag
-  `theme-color` deve usar `#F7F3EE`.
-- **FR-002**: O site inteiro deve usar no máximo duas famílias tipográficas — Cormorant Garamond nos
-  títulos e Inter no texto corrido — servidas pelo próprio site, com fallback de sistema e sem
-  requisição a serviços de terceiros.
-- **FR-003**: O cabeçalho deve exibir o logo em texto "Faby Fonseca" em serifa, com "Fotografia"
-  menor abaixo, o menu Início, Portfólio e Contato, e um botão discreto "Solicitar orçamento",
-  operável por teclado e com alvo de toque de pelo menos 44 × 44 px.
-- **FR-004**: A home deve manter o conteúdo atual — hero com título, frase de apresentação e foto,
-  as três categorias em destaque (Casamentos, Ensaios e Família), um resumo curto da apresentação
-  da Faby com link para `/sobre/` e as chamadas para portfólio e orçamento — com a nova identidade
-  visual.
-- **FR-005**: A home deve exibir uma fotografia real da Faby no hero, fornecida pela responsável, com
-  largura e altura de pelo menos 2400 px, exibida em orientação retrato sem recorte que remova o
-  assunto, e texto alternativo descrevendo a imagem atual; o placeholder provisório não pode
-  permanecer na versão publicada.
-- **FR-006**: A página de portfólio deve apresentar as cinco categorias (Casamentos, Ensaios,
-  Família, Newborn e Eventos) em mosaico contínuo, na ordem definida, cada uma com nome, descrição
-  curta e suas fotos.
+- **FR-001**: Todas as páginas devem usar a paleta do tema: fundo `#FDFAF6`, texto `#333333`, apoio
+  `#5F5F5F`, divisórias em tom neutro e laranja de marca `#D97941` restrito ao monograma e a detalhes
+  decorativos. Links e botões usam tinta escura; nenhuma cor roxa. A meta tag `theme-color` deve usar
+  `#FDFAF6`.
+- **FR-002**: O site inteiro deve usar no máximo duas famílias tipográficas: uma sans para interface e
+  texto corrido e uma mono para navegação, rótulos e números. As fontes devem ser servidas pelo
+  próprio site, com fallback de sistema e sem requisição a serviços de terceiros.
+- **FR-003**: O cabeçalho deve ter três zonas — marca à esquerda, monograma no centro e navegação à
+  direita —, com navegação curta em caixa alta, sem botão promocional grande. O caminho de orçamento
+  deve existir como link discreto e operável por teclado, com alvo de toque de pelo menos 44 × 44 px.
+- **FR-004**: A home deve ser uma grade imersiva de fotografias, sem bloco hero e sem título serifado
+  de abertura. Pode haver uma linha curta de apresentação e o filtro de categorias, mas a fotografia
+  deve ocupar a maior parte da tela.
+- **FR-005**: A home e o portfólio devem exibir as imagens full-bleed, sem cartões, sem cantos
+  arredondados, com espaçamento mínimo e sem legendas visíveis na grade; título e texto alternativo
+  aparecem no lightbox.
+- **FR-006**: A grade deve usar 2 colunas em 360 px, 4 colunas em 768 px e 6 colunas em 1280 px, sem
+  rolagem horizontal em nenhuma dessas larguras.
 - **FR-007**: O visitante deve poder filtrar o portfólio por categoria; o filtro exibe apenas a
-  categoria escolhida, escondendo as demais, reflete a escolha no endereço da página
-  (`?categoria=<slug>`) e preserva o botão voltar do navegador.
-- **FR-008**: O visitante deve poder ampliar uma foto e navegar entre as fotos da categoria por
-  teclado, fechando com `Esc` e retornando o foco ao ponto de origem.
+  categoria escolhida, esconde as demais, reflete a escolha em `?categoria=<slug>` e preserva o botão
+  voltar do navegador. “Todos” é o padrão.
+- **FR-008**: O visitante deve poder ampliar uma foto e navegar entre as fotos visíveis por teclado,
+  fechando com `Esc` e retornando o foco ao ponto de origem.
 - **FR-009**: Toda imagem deve ter texto alternativo descritivo, obrigatório na publicação; nenhuma
   imagem pode ser publicada sem `alt`.
 - **FR-010**: Todas as imagens fora da primeira dobra devem carregar sob demanda, e nenhuma variante
-  de imagem usada na listagem da galeria pode passar de 300 KB.
-- **FR-011**: O site deve oferecer a página `/sobre/` com o texto de apresentação completo usado hoje
-  na home, acessível a partir do resumo da home e do rodapé, com caminhos para o portfólio e para o
-  orçamento.
-- **FR-012**: O contato deve manter o botão de WhatsApp com mensagem pré-preenchida, o link do
-  Instagram `@faby.fonseca.fotografia`, o e-mail `juninho.fonseca@gmail.com`, os textos orientativos
-  atuais e o formulário com consentimento LGPD.
-- **FR-013**: A Política de Privacidade deve descrever os dados coletados pelo formulário, o serviço
-  de envio, os direitos do titular e afirmar que o site não usa analytics, cookies ou rastreadores;
-  a data de vigência deve ser atualizada.
+  de imagem usada na grade pode passar de 300 KB.
+- **FR-011**: A página `/sobre/` deve manter o texto completo de apresentação, com tipografia sans/mono
+  e caminhos para o portfólio e o orçamento, sem retornar ao hero editorial anterior.
+- **FR-012**: O contato deve manter WhatsApp com mensagem pré-preenchida, Instagram
+  `@faby.fonseca.fotografia`, e-mail `juninho.fonseca@gmail.com`, textos orientativos e formulário com
+  consentimento LGPD.
+- **FR-013**: A Política de Privacidade deve descrever os dados coletados, o serviço de envio, os
+  direitos do titular e afirmar que o site não usa analytics, cookies de medição ou rastreadores; a
+  data de vigência deve ser atualizada.
 - **FR-014**: O site não deve exibir comentários, seletor de idioma, modo escuro, textos, nomes ou
   imagens de demonstração do tema.
 - **FR-015**: Todas as páginas indexáveis devem ter título e descrição próprios, canônicos, Open Graph
@@ -256,34 +241,31 @@ texto da home no painel; conferir o resultado depois do deploy.
   fora do sitemap; deve existir uma imagem padrão de compartilhamento com a identidade da marca.
 - **FR-016**: Os endereços atuais devem continuar funcionando — `/`, `/portfolio/`, `/contato/`,
   `/contato/enviado/`, `/privacidade/` e `/portfolio/?categoria=<slug>` — e `/sobre/` deve ser
-  adicionado sem quebrar links existentes.
+  mantido sem quebrar links existentes.
 - **FR-017**: Todo o site deve funcionar a partir de 360 px, sem rolagem horizontal em 360, 768 e
   1280 px, com navegação por teclado e foco visível.
 - **FR-018**: Todo texto deve atingir contraste mínimo WCAG AA, incluindo textos de apoio, botões e
-  legendas.
+  legendas; o laranja de marca não pode ser usado como texto pequeno.
 - **FR-019**: A galeria e o restante do conteúdo devem continuar funcionando sem JavaScript, e
   nenhum conteúdo essencial pode depender de script.
 - **FR-020**: Nenhuma dependência de framework de UI pode ser adicionada; a implementação usa Astro,
-  HTML e CSS já existentes.
-- **FR-021**: A edição pelo Pages CMS deve continuar disponível para categorias, fotos e textos da
-  home e da página Sobre, agora com cada categoria organizada como uma pasta que reúne sua descrição
-  curta e suas fotos.
+  HTML e CSS existentes, sem React, Tailwind ou HeroUI e sem copiar código do tema.
+- **FR-021**: A edição pelo Pages CMS deve continuar disponível para categorias, fotos, textos da home
+  e da página Sobre, com cada categoria organizada como uma pasta que reúne descrição e fotos.
 - **FR-022**: A validação de conteúdo deve continuar bloqueando publicação inválida: imagem sem
   `alt`, categoria inexistente ou fora das cinco, arquivo ausente, formato não suportado, original
-  acima de 10 MB, variante de listagem acima de 300 KB, hero com largura ou altura abaixo de
-  2400 px ou placeholder conhecido, corpo do Sobre vazio ou acima de 4000 caracteres e
-  `featuredCategories` inválidas.
+  acima de 10 MB, variante de listagem acima de 300 KB, categoria em destaque inválida e textos
+  obrigatórios vazios.
 
 ### Entidades-Chave *(incluir se a funcionalidade envolver dados)*
 
-- **Identidade visual**: paleta de cinco cores e uma variação acessível do destaque, duas famílias
-  tipográficas (Cormorant Garamond e Inter), logo em texto e regras de uso do destaque; centralizada
-  para permitir ajuste com a Faby sem reescrever páginas.
-- **Categoria**: nome, slug, descrição curta, ordem, situação (sempre publicada nesta versão) e o
+- **Identidade visual**: paleta neutra quase branca, tinta escura, laranja de marca decorativo,
+  tipografia sans/mono e regras de composição da grade; centralizada em tokens de CSS.
+- **Categoria**: nome, slug, descrição curta, ordem, situação sempre publicada nesta versão e o
   conjunto de fotos daquela categoria.
 - **Foto**: imagem original, texto alternativo, título interno, categoria, ordem e data de publicação.
-- **Página institucional**: conteúdo editável da home e da página Sobre (títulos, textos, foto de
-  destaque e categorias em destaque).
+- **Página institucional**: conteúdo editável da home e da página Sobre (títulos, textos, foto e
+  categorias em destaque).
 - **Perfil e canais de contato**: Instagram, WhatsApp, e-mail e formulário, definidos uma única vez e
   reutilizados em todas as páginas.
 - **Metadados de compartilhamento**: título, descrição, imagem padrão e endereço canônico por página.
@@ -292,58 +274,65 @@ texto da home no painel; conferir o resultado depois do deploy.
 
 ### Resultados Mensuráveis
 
-- **SC-001**: 0 ocorrências da cor roxa padrão do tema em qualquer página ou folha de estilo
-  publicada; a paleta aprovada aparece em 100% dos componentes visíveis.
-- **SC-002**: 100% dos textos, botões e legendas atingem contraste WCAG AA, inclusive o destaque
-  acessível `#8E5238` sobre os dois fundos, verificado por auditoria automatizada e inspeção manual.
+- **SC-001**: 0 diferenças críticas na comparação lado a lado com a demonstração do tema em 360, 768
+  e 1280 px: fundo quase branco, cabeçalho em três zonas, navegação sans/mono, grade 2/4/6 e ausência
+  de hero.
+- **SC-002**: A grade exibe 2 colunas em 360 px, 4 em 768 px e 6 em 1280 px, sem rolagem horizontal.
 - **SC-003**: A home atinge LCP abaixo de 3 segundos em 4G simulada e CLS abaixo de 0,1; a auditoria
   Lighthouse fica com desempenho igual ou superior a 90 e acessibilidade 100.
 - **SC-004**: 0 imagens publicadas sem texto alternativo e 0 variantes de listagem acima de 300 KB.
-- **SC-005**: As cinco categorias aparecem no portfólio e 100% dos filtros abrem a categoria correta.
+- **SC-005**: As cinco categorias aparecem no portfólio, 100% dos filtros abrem a categoria correta e
+  o lightbox percorre apenas as fotos visíveis.
 - **SC-006**: 100% dos endereços atuais continuam respondendo e nenhum link interno quebra; a página
   Sobre responde em `/sobre/` e consta no sitemap, e `/contato/enviado/` não consta no sitemap.
 - **SC-007**: 0 elementos de demonstração do tema, comentários, seletor de idioma ou modo escuro
   aparecem no site publicado.
 - **SC-008**: O site funciona em 360, 768 e 1280 px sem rolagem horizontal e com alvos de toque de
   pelo menos 44 × 44 px.
-- **SC-009**: A foto do hero é uma fotografia real da Faby, com largura e altura de pelo menos 2400 px
-  e texto alternativo que a descreve; o placeholder provisório não aparece no site publicado.
-- **SC-010**: A Política de Privacidade descreve o formulário, o serviço de envio, os direitos do
-  titular e a ausência de analytics, cookies e rastreadores, com data de vigência atualizada.
+- **SC-009**: O contato mantém WhatsApp, Instagram, e-mail e formulário LGPD funcionando, e a
+  política declara a ausência de analytics, cookies e rastreadores.
+- **SC-010**: Nenhum framework de UI, tema de terceiros ou código copiado é adicionado; a edição pelo
+  Pages CMS continua funcionando.
+
+## Checklist de Aceite Visual
+
+A implementação só é aceita se, na comparação com a demonstração do tema:
+
+- [ ] o fundo é `#FDFAF6` e o texto principal é `#333333`;
+- [ ] a navegação e os rótulos usam mono em caixa alta, e o texto corrido usa sans;
+- [ ] o cabeçalho tem marca à esquerda, monograma no centro e navegação à direita;
+- [ ] não existe hero grande nem título serifado de abertura;
+- [ ] a home e o portfólio são dominados por uma grade full-bleed;
+- [ ] a grade tem 2/4/6 colunas e espaçamento mínimo;
+- [ ] as imagens não têm cartões, cantos arredondados ou legendas visíveis;
+- [ ] o lightbox é acessível e mostra título e texto alternativo;
+- [ ] não há dark mode, i18n, comentários, analytics ou cursor customizado;
+- [ ] a comparação em 360, 768 e 1280 px não revela diferenças críticas de composição.
 
 ## Fora de Escopo
 
-- Formulário de agendamento (terá especificação própria).
+- Formulário de agendamento.
 - Área administrativa própria; a edição continua no Pages CMS.
 - Modo escuro com paleta própria.
 - Analytics, cookies de medição, pixel ou teste A/B.
-- Comentários, newsletter e feed do Instagram embutido.
+- Comentários, newsletter, feed do Instagram embutido ou Giscus.
 - Seletor de idioma e conteúdo em outros idiomas.
+- React, Tailwind CSS, HeroUI, DaisyUI, AlpineJS ou qualquer framework de UI.
 - Cópia do código-fonte do tema DesignPhotographyPortfolio.
-- Domínio próprio, imagem de marca definitiva (o logo é em texto) e banco de imagens real além da
-  foto do hero.
+- Cursor customizado, animação de digitação e efeitos que dependam de mouse.
+- Domínio próprio e banco de imagens real além das fotos fornecidas.
 - Reescrita dos textos institucionais: o conteúdo atual é mantido.
 
 ## Assunções
 
-- O tema é referência visual e estrutural; como o repositório não publica licença, nenhum código é
-  copiado e a implementação permanece no stack atual (Astro + CSS).
-- A paleta é um ponto de partida ajustável com a Faby, mas não é um campo do painel: vive nos tokens
-  de estilo para manter consistência. `#B5715A` permanece como cor de marca e `#8E5238` é a variação
-  acessível usada em texto pequeno, links e botões.
-- A foto do hero está aprovada: `content/home/images/hero-home.jpg`, colorida, 4898 × 3266 px
-  (largura e altura ≥ 2400 px), com exibição em recorte retrato 3:4 que preserva o assunto. O
-  placeholder anterior não é aceito na versão final. A referência em preto e branco de 640 × 960 px
-  serviu apenas de enquadramento.
-- O e-mail de contato continua `juninho.fonseca@gmail.com`; a troca para um endereço da Faby exige
-  atualizar também a chave do Web3Forms e a política.
+- A demonstração oficial do tema é a referência visual; o código do tema não será copiado.
+- A paleta e a tipografia são um contrato de design, não campos do painel.
+- O laranja de marca é decorativo; links e botões usam tinta escura para garantir AA.
+- A foto aprovada atualmente no hero passa a integrar a grade ou a página Sobre; não há mais bloco
+  hero separado.
+- As cinco categorias continuam fixas nesta versão.
+- O e-mail de contato continua `juninho.fonseca@gmail.com`.
 - Não haverá analytics; a política afirma isso de forma explícita.
-- O modo escuro e o seletor de idioma são removidos, não adaptados.
-- Cormorant Garamond e Inter são servidas pelo próprio site, sem Google Fonts ou outro serviço
-  externo, com fallback de sistema.
-- O logo é apenas texto; não há arquivo de imagem de marca nesta versão.
-- A imagem padrão de compartilhamento usa uma fotografia de amostra com a identidade aplicada e pode
-  ser substituída depois sem mudança de código.
 - O site continua publicado em `https://juninhofonseca.github.io/faby-fonseca-site/`, sem domínio
   próprio nesta versão.
 - O formulário atual, a chave do Web3Forms e o fluxo de confirmação continuam válidos.
