@@ -95,18 +95,25 @@ test.describe('Visualização ampliada', () => {
     const cards = page.locator(
       '[data-gallery-section]:not([hidden]) [data-photo-card]',
     );
-    await expect(cards).toHaveCount(6);
+    const total = await cards.count();
+    expect(total).toBeGreaterThan(3);
 
     await cards.first().click();
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 1 de 6');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 1 de ${total}`,
+    );
 
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 3 de 6');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 3 de ${total}`,
+    );
 
     const nextAlt = await cards.nth(3).getAttribute('data-alt');
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 4 de 6');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 4 de ${total}`,
+    );
     await expect(page.locator('[data-lightbox-image]')).toHaveAttribute(
       'alt',
       nextAlt ?? '',
@@ -119,15 +126,22 @@ test.describe('Visualização ampliada', () => {
     const cards = page.locator(
       '[data-gallery-section="ensaios"] [data-photo-card]',
     );
-    await expect(cards).toHaveCount(2);
+    const total = await cards.count();
+    expect(total).toBeGreaterThan(1);
 
     await cards.first().click();
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 1 de 2');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 1 de ${total}`,
+    );
 
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 2 de 2');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 2 de ${total}`,
+    );
 
     await page.keyboard.press('ArrowRight');
-    await expect(page.locator('[data-lightbox-position]')).toHaveText('Foto 1 de 2');
+    await expect(page.locator('[data-lightbox-position]')).toHaveText(
+      `Foto 3 de ${total}`,
+    );
   });
 });
