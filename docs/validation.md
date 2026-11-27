@@ -666,9 +666,22 @@ Resultados da implementação da nova identidade do tema DesignPhotographyPortfo
 
 **Resultado**: ✅ aprovado.
 
+## Deploy de produção
+
+- Commit publicado: `bfe2169` (`feat: aplicar identidade visual do tema DesignPhotographyPortfolio (005)`).
+- Workflow **CI** (run 46077597523) e **Deploy** (run 46077597583) concluídos com sucesso.
+- Verificado no site publicado:
+  - `/`, `/portfolio/`, `/contato/`, `/contato/enviado/`, `/privacidade/` e `/sobre/` respondem 200;
+  - `theme-color` `#FDFAF6`, monograma e grade da home presentes; nenhum `data-home-hero`;
+  - 11 cartões na home e 10 no portfólio, com 6 em Ensaios;
+  - CSS publicado com `columns: 2`, `columns: 4` e `columns: 6`;
+  - Inter e IBM Plex Mono presentes; Cormorant ausente;
+  - nenhuma cor roxa, `prefers-color-scheme` ou paleta antiga;
+  - `/sobre/` no sitemap e `/contato/enviado/` fora;
+  - `/og/default.jpg` responde 200 como imagem.
+
 ## Pendências desta revisão
 
-1. **Publicação** — commit, push, CI/Deploy e conferência no site publicado (T037/T038).
-2. **Edição no Pages CMS real** — a configuração foi mantida, mas a rodada manual de publicação de
+1. **Edição no Pages CMS real** — a configuração foi mantida, mas a rodada manual de publicação de
    foto/página no painel não foi repetida nesta revisão.
-3. **Domínio próprio** — dívida aceita; migração por `SITE_URL`/`SITE_BASE`.
+2. **Domínio próprio** — dívida aceita; migração por `SITE_URL`/`SITE_BASE`.

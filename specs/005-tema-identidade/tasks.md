@@ -62,8 +62,8 @@ as rotas, o formulário LGPD e o Pages CMS permanecem.
 - [x] T034 Rodar `npm run test:e2e` completo (desktop 1280, tablet 768, mobile 360, incluindo axe e envio sem JavaScript)
 - [x] T035 Rodar `npm run test:lighthouse` e confirmar desempenho ≥ 90, acessibilidade 100, LCP < 3 s e CLS < 0,1
 - [x] T036 Atualizar `docs/admin.md`, `README.md` e `docs/validation.md` com a nova identidade e o checklist visual
-- [ ] T037 Fazer commit, push em `main`, acompanhar CI e Deploy
-- [ ] T038 Conferir no site publicado a grade 2/4/6, o cabeçalho, o hero ausente, o sitemap, o OG e a ausência de roxo/dark mode/analytics
+- [x] T037 Fazer commit, push em `main`, acompanhar CI e Deploy
+- [x] T038 Conferir no site publicado a grade 2/4/6, o cabeçalho, o hero ausente, o sitemap, o OG e a ausência de roxo/dark mode/analytics
 
 ## Dependências e Ordem de Execução
 
